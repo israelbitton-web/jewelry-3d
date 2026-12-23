@@ -17,8 +17,8 @@
    "title": "מידות",
    "rows": [
     [
-     "מידות המוטיב כולל לולאות",
-     "45.3 × 13.7 × 4.5 מ״מ"
+     "מידות התליון, בלי השרשרת",
+     "45.0 × 12.4 × 3.5 מ״מ"
     ]
    ]
   },
@@ -60,31 +60,31 @@
    "rows": [
     [
      "זהב צהוב 18K",
-     "2.20 גרם"
-    ],
-    [
-     "זהב אדום 18K",
      "2.15 גרם"
     ],
     [
+     "זהב אדום 18K",
+     "2.11 גרם"
+    ],
+    [
      "זהב לבן 18K",
-     "2.25 גרם"
+     "2.21 גרם"
     ],
     [
      "זהב 14K",
-     "1.86 גרם"
+     "1.82 גרם"
     ],
     [
      "פלטינה 950",
-     "2.93 גרם"
+     "2.88 גרם"
     ],
     [
      "זהב טהור (פיין) בתוך 18K",
-     "1.65 גרם"
+     "1.61 גרם"
     ],
     [
      "נפח מתכת",
-     "141.8 מ״מ³"
+     "138.9 מ״מ³"
     ]
    ]
   },
@@ -93,11 +93,11 @@
    "rows": [
     [
      "",
-     "רוחב המוטיב 45 מ״מ, בלי טבעות החיבור"
+     "המידות והמשקל הם של התליון בלבד"
     ],
     [
      "",
-     "משקל המתכת הוא של המוטיב בלבד, בלי השרשרת"
+     "השרשרת והטבעות שמחזיקות אותו מוצגות להמחשה בלבד"
     ]
    ]
   }
@@ -107,8 +107,8 @@
    "title": "Dimensions",
    "rows": [
     [
-     "Motif size with loops",
-     "45.3 × 13.7 × 4.5 mm"
+     "Pendant size, without the chain",
+     "45.0 × 12.4 × 3.5 mm"
     ]
    ]
   },
@@ -150,31 +150,31 @@
    "rows": [
     [
      "18K yellow gold",
-     "2.20 g"
-    ],
-    [
-     "18K rose gold",
      "2.15 g"
     ],
     [
+     "18K rose gold",
+     "2.11 g"
+    ],
+    [
      "18K white gold",
-     "2.25 g"
+     "2.21 g"
     ],
     [
      "14K gold",
-     "1.86 g"
+     "1.82 g"
     ],
     [
      "Platinum 950",
-     "2.93 g"
+     "2.88 g"
     ],
     [
      "Fine gold (24K) in 18K",
-     "1.65 g"
+     "1.61 g"
     ],
     [
      "Metal volume",
-     "141.8 mm³"
+     "138.9 mm³"
     ]
    ]
   },
@@ -183,11 +183,11 @@
    "rows": [
     [
      "",
-     "Motif width 45 mm, without the jump rings"
+     "Size and weight are for the pendant only"
     ],
     [
      "",
-     "Metal weight is for the motif only, without the chain"
+     "The chain and the rings holding it are shown for display only"
     ]
    ]
   }
@@ -197,8 +197,8 @@
    "title": "Dimensions",
    "rows": [
     [
-     "Dimensions du motif avec boucles",
-     "45,3 × 13,7 × 4,5 mm"
+     "Dimensions du pendentif, sans la chaîne",
+     "45,0 × 12,4 × 3,5 mm"
     ]
    ]
   },
@@ -240,31 +240,31 @@
    "rows": [
     [
      "Or jaune 18 carats",
-     "2,20 g"
-    ],
-    [
-     "Or rose 18 carats",
      "2,15 g"
     ],
     [
+     "Or rose 18 carats",
+     "2,11 g"
+    ],
+    [
      "Or blanc 18 carats",
-     "2,25 g"
+     "2,21 g"
     ],
     [
      "Or 14 carats",
-     "1,86 g"
+     "1,82 g"
     ],
     [
      "Platine 950",
-     "2,93 g"
+     "2,88 g"
     ],
     [
      "Or fin (24 carats) dans l'or 18 carats",
-     "1,65 g"
+     "1,61 g"
     ],
     [
      "Volume du métal",
-     "141,8 mm³"
+     "138,9 mm³"
     ]
    ]
   },
@@ -273,14 +273,14 @@
    "rows": [
     [
      "",
-     "Largeur du motif 45 mm, sans les anneaux"
+     "Dimensions et poids du pendentif seul"
     ],
     [
      "",
-     "Poids du métal du motif seul, sans la chaîne"
+     "La chaîne et les anneaux qui le portent sont montrés à titre d'illustration"
     ]
    ]
   }
  ],
- "v": "1798021275"
+ "v": "1798022376"
 }
