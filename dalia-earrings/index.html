@@ -11,7 +11,7 @@
 <meta property="og:title" content="העגילים של דליה">
 <meta property="og:description" content="טיפה ושתי חוליות מתנדנדות">
 <meta property="og:url" content="https://israelbitton-web.github.io/jewelry-3d/dalia-earrings/">
-<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/dalia-earrings/preview.jpg?v=1798045441">
+<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/dalia-earrings/preview.jpg?v=1798045699">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -309,7 +309,7 @@ const CAPTURE = Q.has('capture');
 const CSIZE = +(Q.get('size') || 1080);
 if (CAPTURE) document.body.classList.add('capture');
 const CFG = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
-const BUILD = '1798045441';
+const BUILD = '1798045699';
 if (CFG.v && BUILD !== '__BUILD__' && CFG.v !== BUILD && Q.get('r') !== CFG.v) { const u = new URL(location.href); u.searchParams.set('r', CFG.v); location.replace(u); }
 // language: every text on the page in one table; the switch (he / fr / en) rewrites all of it, details included.
 // start = ?lang=, then the visitor's last choice, then config "lang" ("auto" = the phone's language; default Hebrew)
@@ -991,7 +991,7 @@ document.getElementById('rot').onclick = () => { setRot(!controls.autoRotate); s
 // one tap = the exact symmetric view, like Rhino: top (onto the stone), front (along the finger: the ring is a circle),
 // side (edge-on). The finger runs along the narrower horizontal side of the box. Tapping the same view again shows the
 // other side. The distance (zoom, 1:1) is kept; turning stops so the view stays.
-const B = box.getSize(new THREE.Vector3()), fingerX = B.x <= B.z;
+const B = box.getSize(new THREE.Vector3()), fingerX = CFG.front ? CFG.front === 'x' : B.x <= B.z;   // config "front": x | z = the side that faces the viewer (one earring)
 const VIEW = { top: new THREE.Vector3(0, 1, 0), front: fingerX ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1),
                side: fingerX ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0) };
 let viewAnim = 0, viewKey = null;
