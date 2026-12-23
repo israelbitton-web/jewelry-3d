@@ -1,48 +1,57 @@
 {
  "title": "השרשרת של דליה",
- "subtitle": "צמה של 62 חוליות חלולות, 47 ס״מ, זהב צהוב",
+ "subtitle": "צמה של 57 חוליות, 47 ס״מ",
  "metal": "yg",
  "model": "model.glb",
+ "view": "front",
+ "titles": {
+  "en": "Dalia's Necklace",
+  "fr": "Le collier de Dalia"
+ },
+ "subtitles": {
+  "en": "Braid of 57 links, 47 cm",
+  "fr": "Tresse de 57 maillons, 47 cm"
+ },
  "details": [
   {
    "title": "מידות",
    "rows": [
     [
-     "מידות השרשרת (פרושה)",
-     "480.5 × 12.0 × 3.9 מ״מ"
+     "אורך × רוחב × עובי",
+     "470.0 × 12.1 × 4.3 מ״מ"
     ]
    ]
   },
   {
-   "title": "משקל המתכת (יציקה, לפני שיבוץ)",
+   "title": "משקל המתכת (גמור, מחושב)",
    "rows": [
     [
      "זהב צהוב 18K",
-     "98.46 גרם"
+     "90.71 גרם"
     ],
     [
      "זהב אדום 18K",
-     "96.55 גרם"
+     "88.96 גרם"
     ],
     [
      "זהב לבן 18K",
-     "101.00 גרם"
+     "93.05 גרם"
     ],
     [
      "זהב 14K",
-     "83.21 גרם"
+     "76.67 גרם"
     ],
     [
      "פלטינה 950",
-     "131.49 גרם"
+     "121.15 גרם"
     ],
     [
      "זהב טהור (פיין) בתוך 18K",
-     "73.84 גרם"
+     "68.03 גרם"
     ],
     [
      "נפח מתכת",
-     "6352.1 מ״מ³"
+     "5852.4 מ״מ³"
     ]
    ]
   },
@@ -51,23 +60,15 @@
    "rows": [
     [
      "",
-     "62 חוליות נפרדות, ציר נסתר בכל חוליה"
+     "57 חוליות נפרדות, מחוברות בטבעת פלדה קטנה ונסתרת"
     ],
     [
      "",
-     "כל חוליה חלולה: קליפה 0.35 מ״מ עם עמודי חיזוק פנימיים"
+     "חוליות חלולות, דופן 0.45 מ״מ, סורג כוורת בגב"
     ],
     [
      "",
-     "סוגר קופסה נסתר + נצרה בצורת 8 בגב"
-    ],
-    [
-     "",
-     "אורך 47 ס״מ, רוחב 12 מ״מ"
-    ],
-    [
-     "",
-     "המשקל: גרסה חלולה להדפסת זהב ישירה"
+     "סוגר נסתר בגב עם כפתור לחיצה מזהב לבן"
     ]
    ]
   }
@@ -77,41 +78,41 @@
    "title": "Dimensions",
    "rows": [
     [
-     "Necklace size (laid flat)",
-     "480.5 × 12.0 × 3.9 mm"
+     "Length × width × thickness",
+     "470.0 × 12.1 × 4.3 mm"
     ]
    ]
   },
   {
-   "title": "Metal weight (casting, before setting)",
+   "title": "Metal weight (finished, calculated)",
    "rows": [
     [
      "18K yellow gold",
-     "98.46 g"
+     "90.71 g"
     ],
     [
      "18K rose gold",
-     "96.55 g"
+     "88.96 g"
     ],
     [
      "18K white gold",
-     "101.00 g"
+     "93.05 g"
     ],
     [
      "14K gold",
-     "83.21 g"
+     "76.67 g"
     ],
     [
      "Platinum 950",
-     "131.49 g"
+     "121.15 g"
     ],
     [
      "Fine gold (24K) in 18K",
-     "73.84 g"
+     "68.03 g"
     ],
     [
      "Metal volume",
-     "6352.1 mm³"
+     "5852.4 mm³"
     ]
    ]
   },
@@ -120,23 +121,15 @@
    "rows": [
     [
      "",
-     "62 separate links, hidden hinge in each"
+     "57 separate links joined by a small hidden steel ring"
     ],
     [
      "",
-     "Each link hollow: 0.35 mm shell with inner support pillars"
+     "Hollow links, 0.45 mm wall, honeycomb back"
     ],
     [
      "",
-     "Hidden box clasp + figure-8 safety on the back"
-    ],
-    [
-     "",
-     "Length 47 cm, width 12 mm"
-    ],
-    [
-     "",
-     "Weights: hollow version for direct gold printing"
+     "Hidden clasp at the back with a white gold push button"
     ]
    ]
   }
@@ -146,41 +139,41 @@
    "title": "Dimensions",
    "rows": [
     [
-     "Dimensions du collier (à plat)",
-     "480,5 × 12,0 × 3,9 mm"
+     "Longueur × largeur × épaisseur",
+     "470,0 × 12,1 × 4,3 mm"
     ]
    ]
   },
   {
-   "title": "Poids du métal (fonte, avant sertissage)",
+   "title": "Poids du métal (fini, calculé)",
    "rows": [
     [
      "Or jaune 18 carats",
-     "98,46 g"
+     "90,71 g"
     ],
     [
      "Or rose 18 carats",
-     "96,55 g"
+     "88,96 g"
     ],
     [
      "Or blanc 18 carats",
-     "101,00 g"
+     "93,05 g"
     ],
     [
      "Or 14 carats",
-     "83,21 g"
+     "76,67 g"
     ],
     [
      "Platine 950",
-     "131,49 g"
+     "121,15 g"
     ],
     [
      "Or fin (24 carats) dans l'or 18 carats",
-     "73,84 g"
+     "68,03 g"
     ],
     [
      "Volume du métal",
-     "6352,1 mm³"
+     "5852,4 mm³"
     ]
    ]
   },
@@ -189,26 +182,18 @@
    "rows": [
     [
      "",
-     "62 maillons séparés, charnière cachée dans chacun"
+     "57 maillons séparés, reliés par un petit anneau d'acier caché"
     ],
     [
      "",
-     "Chaque maillon creux : coque 0,35 mm avec piliers internes"
+     "Maillons creux, paroi 0,45 mm, dos nid d'abeille"
     ],
     [
      "",
-     "Fermoir boîte caché + sécurité en 8 au dos"
-    ],
-    [
-     "",
-     "Longueur 47 cm, largeur 12 mm"
-    ],
-    [
-     "",
-     "Poids : version creuse pour impression directe en or"
+     "Fermoir caché au dos avec bouton-poussoir en or blanc"
     ]
    ]
   }
  ],
- "v": "1798021354"
+ "v": "1798041198"
 }
