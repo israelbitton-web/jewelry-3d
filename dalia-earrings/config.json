@@ -1,0 +1,227 @@
+{
+ "title": "העגילים של דליה",
+ "subtitle": "טיפה ושתי חוליות מתנדנדות",
+ "titles": {
+  "en": "Dalia's Earrings",
+  "fr": "Les boucles de Dalia"
+ },
+ "subtitles": {
+  "en": "A drop and two swinging links",
+  "fr": "Une goutte et deux maillons mobiles"
+ },
+ "metal": "yg",
+ "model": "model.glb",
+ "view": "front",
+ "motion": {
+  "limits": [
+   {
+    "side": 6.5,
+    "out": 9,
+    "in": 12
+   },
+   {
+    "side": 6,
+    "out": 14,
+    "in": 3
+   }
+  ]
+ },
+ "details": [
+  {
+   "title": "מידות",
+   "rows": [
+    [
+     "אורך × רוחב × עובי",
+     "20.0 × 11.1 × 4.0 מ״מ"
+    ]
+   ]
+  },
+  {
+   "title": "משקל המתכת לעגיל אחד (מחושב)",
+   "rows": [
+    [
+     "זהב צהוב 18K",
+     "2.36 גרם"
+    ],
+    [
+     "זהב אדום 18K",
+     "2.32 גרם"
+    ],
+    [
+     "זהב לבן 18K",
+     "2.42 גרם"
+    ],
+    [
+     "זהב 14K",
+     "2.00 גרם"
+    ],
+    [
+     "פלטינה 950",
+     "3.15 גרם"
+    ],
+    [
+     "זהב טהור (פיין) בתוך 18K",
+     "1.77 גרם"
+    ],
+    [
+     "לזוג - זהב צהוב 18K",
+     "4.72 גרם"
+    ],
+    [
+     "נפח מתכת",
+     "152.4 מ״מ³"
+    ]
+   ]
+  },
+  {
+   "title": "הערות",
+   "rows": [
+    [
+     "",
+     "זוג בזהב 14K: 4.0 גרם"
+    ],
+    [
+     "",
+     "הטיפה יושבת על האוזן, ושתי החוליות תלויות בטבעות נסתרות ומתנדנדות"
+    ],
+    [
+     "",
+     "גב פתוח, דופן 0.40 מ״מ"
+    ]
+   ]
+  }
+ ],
+ "details_en": [
+  {
+   "title": "Dimensions",
+   "rows": [
+    [
+     "Length × width × thickness",
+     "20.0 × 11.1 × 4.0 mm"
+    ]
+   ]
+  },
+  {
+   "title": "Metal weight per earring (calculated)",
+   "rows": [
+    [
+     "18K yellow gold",
+     "2.36 g"
+    ],
+    [
+     "18K rose gold",
+     "2.32 g"
+    ],
+    [
+     "18K white gold",
+     "2.42 g"
+    ],
+    [
+     "14K gold",
+     "2.00 g"
+    ],
+    [
+     "Platinum 950",
+     "3.15 g"
+    ],
+    [
+     "Fine gold (24K) in 18K",
+     "1.77 g"
+    ],
+    [
+     "Pair - 18K yellow gold",
+     "4.72 g"
+    ],
+    [
+     "Metal volume",
+     "152.4 mm³"
+    ]
+   ]
+  },
+  {
+   "title": "Notes",
+   "rows": [
+    [
+     "",
+     "The pair in 14K gold: 4.0 g"
+    ],
+    [
+     "",
+     "The drop sits on the ear, the two links hang on hidden rings and swing"
+    ],
+    [
+     "",
+     "Open back, 0.40 mm wall"
+    ]
+   ]
+  }
+ ],
+ "details_fr": [
+  {
+   "title": "Dimensions",
+   "rows": [
+    [
+     "Longueur × largeur × épaisseur",
+     "20,0 × 11,1 × 4,0 mm"
+    ]
+   ]
+  },
+  {
+   "title": "Poids du métal par boucle (calculé)",
+   "rows": [
+    [
+     "Or jaune 18 carats",
+     "2,36 g"
+    ],
+    [
+     "Or rose 18 carats",
+     "2,32 g"
+    ],
+    [
+     "Or blanc 18 carats",
+     "2,42 g"
+    ],
+    [
+     "Or 14 carats",
+     "2,00 g"
+    ],
+    [
+     "Platine 950",
+     "3,15 g"
+    ],
+    [
+     "Or fin (24 carats) dans l'or 18 carats",
+     "1,77 g"
+    ],
+    [
+     "La paire - or jaune 18 carats",
+     "4,72 g"
+    ],
+    [
+     "Volume du métal",
+     "152,4 mm³"
+    ]
+   ]
+  },
+  {
+   "title": "Remarques",
+   "rows": [
+    [
+     "",
+     "La paire en or 14 carats : 4,0 g"
+    ],
+    [
+     "",
+     "La goutte se pose sur l'oreille, les deux maillons pendent à des anneaux cachés et se balancent"
+    ],
+    [
+     "",
+     "Dos ouvert, paroi 0,40 mm"
+    ]
+   ]
+  }
+ ],
+ "fit": 1.3,
+ "floor": false,
+ "v": "1798045441"
+}
