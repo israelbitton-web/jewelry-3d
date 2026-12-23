@@ -11,7 +11,7 @@
 <meta property="og:title" content="עגילי חישוק לחני">
 <meta property="og:description" content="זהב צהוב 18K · 32 יהלומים לעגיל">
 <meta property="og:url" content="https://israelbitton-web.github.io/jewelry-3d/hani-earrings/">
-<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/hani-earrings/preview.jpg?v=1798048222">
+<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/hani-earrings/preview.jpg?v=1798048368">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -323,7 +323,7 @@ const CAPTURE = Q.has('capture');
 const CSIZE = +(Q.get('size') || 1080);
 if (CAPTURE) document.body.classList.add('capture');
 const CFG = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
-const BUILD = '1798048222';
+const BUILD = '1798048368';
 if (CFG.v && BUILD !== '__BUILD__' && CFG.v !== BUILD && Q.get('r') !== CFG.v) { const u = new URL(location.href); u.searchParams.set('r', CFG.v); location.replace(u); }
 // language: every text on the page in one table; the switch (he / fr / en) rewrites all of it, details included.
 // start = ?lang=, then the visitor's last choice, then config "lang" ("auto" = the phone's language; default Hebrew)
@@ -1305,7 +1305,7 @@ function doorLive() {
     pull(h, to) { held = { at: h.at, to }; goal = null; demo = 0; },
     drop() { held = null; if (a < 5 * rad) goal = 0; },
     push() { if (!held) demo = 2.2; },
-    clasp: { toggle() { goal = goal === null ? (a > 0.5 * A ? 0 : A) : goal > 0 ? 0 : A; demo = 0; held = null; return goal > 0; }, get open() { return goal === null ? a > 0.5 * A : goal > 0; }, at: () => mid.clone(), back: () => VIEW.front.clone(), shut() { goal = 0; }, now: true },
+    clasp: { toggle() { goal = goal === null ? (a > 0.5 * A ? 0 : A) : goal > 0 ? 0 : A; demo = 0; held = null; return goal > 0; }, get open() { return goal === null ? a > 0.5 * A : goal > 0; }, at: () => mid.clone(), back: () => VIEW.front.clone(), shut() { goal = 0; }, r: [30, 25] },
     stand: null,
     step(dt) {
       if (demo > 0) { demo -= dt; goal = demo > 1.1 ? 0.55 * A : 0; }
@@ -1374,7 +1374,7 @@ function braceletLive() {
     pull(h, to) { demo = 0; grab = h; const p = ring.worldToLocal(to.clone()); let dx = p.x - h.from.x, dy = p.y - h.from.y; const l = Math.hypot(dx, dy), m = l > 30 ? 30 / l : 1; h.d = [dx * m, dy * m]; },
     drop() { grab = null; },
     push() { if (!grab) demo = 1.6; },
-    clasp: { toggle() { dir = dir > 0 || (dir === 0 && tau > 0.5) ? -1 : 1; grab = null; demo = 0; return dir > 0; }, get open() { return dir ? dir > 0 : tau > 0.5; }, at: () => ring.localToWorld(new THREE.Vector3((x[0] + x[2]) / 2, (x[1] + x[3]) / 2, 0)), back: () => new THREE.Vector3(0.10, -0.62, 0.78), shut() { dir = -1; }, r: [24, 18] },
+    clasp: { toggle() { dir = dir > 0 || (dir === 0 && tau > 0.5) ? -1 : 1; grab = null; demo = 0; return dir > 0; }, get open() { return dir ? dir > 0 : tau > 0.5; }, at: () => ring.localToWorld(new THREE.Vector3((x[0] + x[2]) / 2, (x[1] + x[3]) / 2, 0)), back: () => new THREE.Vector3(0.10, -0.62, 0.78), shut() { dir = -1; }, r: [27, 21] },
     stand: null,
     step(dt) {
       if (dir) { tau = Math.min(1, Math.max(0, tau + dir * dt / 3.2)); if (tau === 0 || tau === 1) dir = 0; }

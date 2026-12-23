@@ -213,7 +213,7 @@
   0.22,
   0.55
  ],
- "v": "1798048222",
+ "v": "1798048368",
  "worn": {
   "on": "ear",
   "img": {
@@ -221,6 +221,12 @@
    "pt": "worn_pt.jpg",
    "rg": "worn_rg.jpg",
    "wg": "worn_pt.jpg"
+  }
+ },
+ "motion": {
+  "door": {
+   "open": 38,
+   "sign": -1
   }
  }
 }

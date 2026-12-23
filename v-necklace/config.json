@@ -282,7 +282,7 @@
    ]
   }
  ],
- "v": "1798048222",
+ "v": "1798048368",
  "worn": {
   "on": "neck",
   "img": {
@@ -291,5 +291,21 @@
    "rg": "worn_rg.jpg",
    "wg": "worn_pt.jpg"
   }
- }
+ },
+ "motion": {
+  "limits": [
+   {
+    "side": 3,
+    "out": 9,
+    "in": 3
+   },
+   {
+    "side": 0,
+    "out": 22,
+    "in": 22
+   }
+  ]
+ },
+ "floor": false,
+ "fit": 1.18
 }
