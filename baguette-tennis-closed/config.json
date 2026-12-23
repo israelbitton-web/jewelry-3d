@@ -200,5 +200,14 @@
   }
  ],
  "v": "1798021174",
- "view": "front"
+ "view": "front",
+ "worn": {
+  "on": "wrist",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }

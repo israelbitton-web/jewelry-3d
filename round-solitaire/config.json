@@ -234,5 +234,14 @@
    ]
   }
  ],
- "v": "1798021275"
+ "v": "1798048222",
+ "worn": {
+  "on": "finger",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }

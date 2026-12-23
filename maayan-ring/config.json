@@ -257,5 +257,14 @@
   "en": "Pink oval diamond 8.05 ct · 18K yellow gold",
   "fr": "Diamant rose ovale 8,05 ct · or jaune 18 carats"
  },
- "v": "1798021068"
+ "v": "1798048222",
+ "worn": {
+  "on": "finger",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }

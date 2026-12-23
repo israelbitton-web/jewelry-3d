@@ -11,7 +11,7 @@
 <meta property="og:title" content="CŒUR">
 <meta property="og:description" content="Cushion 6.80 mm · 14 × 0.15 ct · hidden halo · 18K yellow gold">
 <meta property="og:url" content="https://israelbitton-web.github.io/jewelry-3d/coeur/">
-<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/coeur/preview.jpg?v=1798021068">
+<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/coeur/preview.jpg?v=1798048222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@
      under the sliding finger grows most, its neighbours a little (one curve for every motion) */
   .shades { position: absolute; z-index: 6; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
             gap: 2px; padding: 0; background: none; border: 0; touch-action: none; }
-  .shades[hidden] { display: none; }
+  .shades[hidden], .tools button[hidden] { display: none; }
   .shades .shade { min-height: 0; padding: 0; border: 0; outline: 0; background: none; border-radius: 0; color: inherit;
                    transform: scale(.8); transition: transform .2s var(--press);
                    animation: rise .34s var(--press) backwards; animation-delay: calc(var(--i) * 32ms); }
@@ -152,6 +152,13 @@
   .tools svg { width: 30px; height: 30px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
   .tools button.pop svg { animation: tap .4s var(--press); }
   @keyframes tap { 0% { transform: scale(1); } 40% { transform: scale(.8); } 75% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  /* the hand: with it on, the moving parts answer the finger like in a game */
+  #move .wave { opacity: .55; } #move.on .wave { opacity: 1; animation: wave 1.1s ease-in-out infinite; }
+  #move.call svg { animation: call 1.5s var(--press) 2; }
+  @keyframes wave { 0%, 100% { transform: translateX(-1.4px); } 50% { transform: translateX(1.4px); } }
+  @keyframes call { 0%, 60%, 100% { transform: rotate(0); } 15% { transform: rotate(-16deg); } 35% { transform: rotate(14deg); } }
+  #clasp g { transition: transform .5s var(--press); } #clasp.on .cl { transform: translateX(-2.2px); } #clasp.on .cr { transform: translateX(2.2px); }
+  #moveTip { padding: 9px 16px; font-size: 14px; pointer-events: none; }
   #rot.on .spin { animation: spin 3.2s linear infinite; transform-origin: 16px 16px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   #bloom.on .tw1 { animation: twinkle 1.6s ease-in-out infinite; transform-origin: 13px 14px; }
@@ -200,6 +207,17 @@
            align-items: center; white-space: nowrap; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 12px;
            font-size: 13px; color: var(--ink); }
   .toast button { min-height: 32px; padding: 4px 10px; font-size: 13px; color: var(--cue); border-color: var(--card-line); }
+  /* worn: a true-size render of this jewel on the ear / neck / finger / wrist, over the whole stage */
+  #worn { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; overflow: hidden; background: #e1dcd5; transition: opacity .5s var(--press); }
+  #worn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 1.4s var(--press), opacity .35s; }
+  @media (min-aspect-ratio: 1/1) { #worn img { left: 50%; right: auto; width: auto; translate: -50% 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); } }
+  body.worn #worn { opacity: 1; pointer-events: auto; } body.worn #worn img { transform: scale(1); }
+  body.worn .tools, body.worn .badge360, body.worn .swipe, body.worn .toast, body.worn .theme { opacity: 0; pointer-events: none; }
+  body.worn .views { background: rgba(255,255,255,.62); border-radius: 16px; padding: 6px 0; } body.worn .views button { color: #4a4744; } body.worn .views button.on { color: #7a5520; }
+  body.worn .langs { background: rgba(255,255,255,.62); border-radius: 14px; } body.worn .langs button { color: #4a4744; }
+  .views button[hidden] { display: none; }
+  @media (max-height: 700px) { .tools, .views { gap: 0; } .tools button { width: 40px; height: 40px; } .tools button svg, .views svg { width: 25px; height: 25px; } .views button { width: 46px; } }
+  .toast.fade { opacity: 0; pointer-events: none; transition: opacity .6s; }
   .calib { position: fixed; inset: 0; z-index: 9; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
            gap: 12px; padding: 12px 16px; text-align: center; }
   /* while the full details are open the stage icons step back behind the card (no pile-up on small phones) */
@@ -230,7 +248,7 @@
     .ctl.metals button { grid-column: auto; padding: 0; min-height: 0; }
     .ctl.gems button { grid-column: span 1; padding: 0; min-height: 0; width: auto; height: auto; aspect-ratio: 1; }
   }
-  body.capture .brand, body.capture .bar, body.capture .langs, body.capture .swipe, body.capture .badge360, body.capture .theme, body.capture .tools, body.capture .views, body.capture .toast, body.capture #loading { display: none; }
+  body.capture .brand, body.capture .bar, body.capture .langs, body.capture .swipe, body.capture .badge360, body.capture .theme, body.capture .tools, body.capture .views, body.capture .toast, body.capture #move, body.capture #loading { display: none; }
 </style>
 </head>
 <body>
@@ -246,14 +264,19 @@
     <button data-lang="he" lang="he" aria-label="עברית">עב</button><button data-lang="fr" lang="fr" aria-label="Français">FR</button><button data-lang="en" lang="en" aria-label="English">EN</button>
   </div>
   <div class="toast" id="toast" hidden><span id="toastTxt">גודל אמיתי על המסך · 1:1</span><button id="calibBtn">לא מדויק? כיול</button></div>
+  <div class="toast" id="moveTip" hidden></div>
   <div class="calib" id="calib" hidden><p id="calibTxt"></p><div class="card" id="calibCard"></div>
     <input type="range" id="calibRange" min="1.2" max="12" step="0.01" aria-label="1:1"><button id="calibSave">שמירה</button></div>
+  <div id="worn" aria-hidden="true"><img alt=""></div>
   <div class="views" id="views">
+    <button id="wornBtn" hidden aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span class="cap">בלבישה</span></button>
     <button data-view="top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h7M22 13h7M3 19h7M22 19h7"/><circle cx="16" cy="16" r="6"/><path d="M16 12.2l3.3 1.9v3.8L16 19.8l-3.3-1.9v-3.8z"/></svg><span class="cap">למעלה</span></button>
     <button data-view="front"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="20" r="8"/><path d="M11.5 7.6h9l-4.5 4.9z"/><path d="M13.2 5.2h5.6l1.7 2.4h-9z"/></svg><span class="cap">חזית</span></button>
     <button data-view="side"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13.3" y="12.6" width="5.4" height="15.6" rx="2.4"/><path d="M11.5 7.6h9l-4.5 4.9z"/><path d="M13.2 5.2h5.6l1.7 2.4h-9z"/></svg><span class="cap">צד</span></button>
   </div>
   <div class="tools">
+    <button id="move" hidden aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 27.5l-4.8-6.6a2 2 0 0 1 3-2.6l2 2V9.8a1.9 1.9 0 0 1 3.8 0v7.4-1.6a1.9 1.9 0 0 1 3.8 0v1.9a1.9 1.9 0 0 1 3.7 0v4.2c0 3.8-2.4 5.8-5.6 5.8z"/><g class="wave"><path d="M8.6 9.2C6.9 8.7 5.6 7.8 4.4 6.4M4.2 9.6V6.2h3.4M21.2 9.2c1.7-.5 3-1.4 4.2-2.8M25.6 9.6V6.2h-3.4"/></g></svg><span class="vh">הזיזו ביד</span></button>
+    <button id="clasp" hidden aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cl"><path d="M13 11.5H8.5a4.5 4.5 0 0 0 0 9H13z"/></g><g class="cr"><path d="M19 11.5h4.5a4.5 4.5 0 0 1 0 9H19z"/><path d="M19 16h-4.4"/></g></svg><span class="vh">פתיחת הסוגר</span></button>
     <button id="real"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="25" height="18" rx="2.5"/><path d="M9 7v4M14 7v3M19 7v4M24 7v3"/><text x="16" y="21.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system, Arial, sans-serif">1:1</text></svg><span class="vh">גודל אמיתי</span></button>
     <button id="bloom"><svg viewBox="0 0 32 28" fill="currentColor" aria-hidden="true"><path class="tw1" d="M13 3l2.3 8.2L23.5 13.5l-8.2 2.3L13 24l-2.3-8.2L2.5 13.5l8.2-2.3z"/><path class="tw2" d="M25 2l.9 2.6 2.6.9-2.6.9L25 9l-.9-2.6-2.6-.9 2.6-.9z"/><path class="tw3" d="M24.5 18.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span class="vh">ניצוץ</span></button>
     <button id="rot"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="spin"><path d="M26.5 12.5A11 11 0 1 0 27 18"/><path d="M27.5 6.5v6.2h-6.2"/></g></svg><span class="vh">סיבוב</span></button>
@@ -305,14 +328,14 @@ const CAPTURE = Q.has('capture');
 const CSIZE = +(Q.get('size') || 1080);
 if (CAPTURE) document.body.classList.add('capture');
 const CFG = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
-const BUILD = '1798021068';
+const BUILD = '1798048222';
 if (CFG.v && BUILD !== '__BUILD__' && CFG.v !== BUILD && Q.get('r') !== CFG.v) { const u = new URL(location.href); u.searchParams.set('r', CFG.v); location.replace(u); }
 // language: every text on the page in one table; the switch (he / fr / en) rewrites all of it, details included.
 // start = ?lang=, then the visitor's last choice, then config "lang" ("auto" = the phone's language; default Hebrew)
 const T = {
-  he: ['טוען…', 'גררו באצבע כדי לסובב · צביטה לזום', 'פלטינה', 'זהב', 'זהב אדום', 'ניצוץ', 'סיבוב', 'יהלום', 'ספיר', 'אמרלד', 'רובי', 'צהוב', 'ורוד', 'לחצו לפרטים מלאים', 'סגירת הפרטים', 'גודל אמיתי', 'גודל אמיתי על המסך · 1:1', 'לא מדויק? כיול', 'הניחו כרטיס אשראי על המסך והזיזו את הפס עד שהמסגרת בגודל הכרטיס בדיוק', 'שמירה', 'לחיצה ארוכה על האבן לבחירת גוון', 'למעלה', 'חזית', 'צד'],
-  fr: ['Chargement…', 'Glissez pour tourner · pincez pour zoomer', 'Platine', 'Or', 'Or rose', 'Éclat', 'Rotation', 'Diamant', 'Saphir', 'Émeraude', 'Rubis', 'Jaune', 'Rose', 'Touchez pour tous les détails', 'Fermer les détails', 'Taille réelle', 'Taille réelle à l’écran · 1:1', 'Pas exact ? Calibrer', 'Posez une carte bancaire sur l’écran et déplacez le curseur jusqu’à ce que le cadre ait exactement sa taille', 'Enregistrer', 'Appui long sur la pierre pour choisir la teinte', 'Dessus', 'Face', 'Profil'],
-  en: ['Loading…', 'Drag to rotate · pinch to zoom', 'Platinum', 'Gold', 'Rose Gold', 'Sparkle', 'Rotate', 'Diamond', 'Sapphire', 'Emerald', 'Ruby', 'Yellow', 'Pink', 'Tap for full details', 'Close details', 'Actual size', 'Actual size on screen · 1:1', 'Not exact? Calibrate', 'Place a credit card on the screen and move the slider until the frame matches the card exactly', 'Save', 'Long-press a stone to pick its shade', 'Top', 'Front', 'Side'],
+  he: ['טוען…', 'גררו באצבע כדי לסובב · צביטה לזום', 'פלטינה', 'זהב', 'זהב אדום', 'ניצוץ', 'סיבוב', 'יהלום', 'ספיר', 'אמרלד', 'רובי', 'צהוב', 'ורוד', 'לחצו לפרטים מלאים', 'סגירת הפרטים', 'גודל אמיתי', 'גודל אמיתי על המסך · 1:1', 'לא מדויק? כיול', 'הניחו כרטיס אשראי על המסך והזיזו את הפס עד שהמסגרת בגודל הכרטיס בדיוק', 'שמירה', 'לחיצה ארוכה על האבן לבחירת גוון', 'למעלה', 'חזית', 'צד', 'הזיזו ביד', 'געו בתכשיט, משכו ועזבו', 'בלבישה', 'פתיחת הסוגר', 'לחצו שוב לסגירה'],
+  fr: ['Chargement…', 'Glissez pour tourner · pincez pour zoomer', 'Platine', 'Or', 'Or rose', 'Éclat', 'Rotation', 'Diamant', 'Saphir', 'Émeraude', 'Rubis', 'Jaune', 'Rose', 'Touchez pour tous les détails', 'Fermer les détails', 'Taille réelle', 'Taille réelle à l’écran · 1:1', 'Pas exact ? Calibrer', 'Posez une carte bancaire sur l’écran et déplacez le curseur jusqu’à ce que le cadre ait exactement sa taille', 'Enregistrer', 'Appui long sur la pierre pour choisir la teinte', 'Dessus', 'Face', 'Profil', 'Bouger à la main', 'Touchez le bijou, tirez et relâchez', 'Porté', 'Ouvrir le fermoir', 'Touchez encore pour fermer'],
+  en: ['Loading…', 'Drag to rotate · pinch to zoom', 'Platinum', 'Gold', 'Rose Gold', 'Sparkle', 'Rotate', 'Diamond', 'Sapphire', 'Emerald', 'Ruby', 'Yellow', 'Pink', 'Tap for full details', 'Close details', 'Actual size', 'Actual size on screen · 1:1', 'Not exact? Calibrate', 'Place a credit card on the screen and move the slider until the frame matches the card exactly', 'Save', 'Long-press a stone to pick its shade', 'Top', 'Front', 'Side', 'Move it by hand', 'Touch the jewel, pull and let go', 'Worn', 'Open the clasp', 'Tap again to close'],
   es: ['Cargando…', 'Desliza para girar · pellizca para ampliar', 'Platino', 'Oro', 'Oro rosa', 'Brillo', 'Girar', 'Diamante', 'Zafiro', 'Esmeralda', 'Rubí', 'Amarillo', 'Rosa', 'Toque para ver todos los detalles', 'Cerrar detalles'],
   de: ['Wird geladen…', 'Zum Drehen ziehen · zum Zoomen zusammendrücken', 'Platin', 'Gold', 'Roségold', 'Funkeln', 'Drehen', 'Diamant', 'Saphir', 'Smaragd', 'Rubin', 'Gelb', 'Rosa', 'Tippen für alle Details', 'Details schließen'],
   it: ['Caricamento…', 'Trascina per ruotare · pizzica per ingrandire', 'Platino', 'Oro', 'Oro rosa', 'Scintillio', 'Ruota', 'Diamante', 'Zaffiro', 'Smeraldo', 'Rubino', 'Giallo', 'Rosa', 'Tocca per tutti i dettagli', 'Chiudi i dettagli'],
@@ -340,6 +363,7 @@ function applyLang(L) {
   set('#real .vh', 15); set('#toastTxt', 16); set('#calibBtn', 17); set('#calibTxt', 18); set('#calibSave', 19);
   set('#loading', 0); set('#hint .vh', 1);
   set('[data-metal="pt"] .lbl', 2); set('[data-metal="yg"] .lbl', 3); set('[data-metal="rg"] .lbl', 4);
+  set('#move .vh', 24); set('#moveTip', 25); set('#wornBtn .cap', 26); set('#clasp .vh', 27);
   set('#bloom .vh', 5); set('#rot .vh', 6);
   set('[data-view="top"] .cap', 21); set('[data-view="front"] .cap', 22); set('[data-view="side"] .cap', 23);
   ['diamond', 'sapphire', 'emerald', 'ruby', 'yellow', 'pink'].forEach((k, i) => set('[data-stone="' + k + '"] .lbl', 7 + i));
@@ -727,7 +751,7 @@ const box = new THREE.Box3().setFromObject(ring);
 const size = box.getSize(new THREE.Vector3()).length();
 ring.position.sub(box.getCenter(new THREE.Vector3()));
 scene.add(ring);
-if (BG !== 'none') {   // soft contact shadow: a dark core where the jewel touches the floor + a wide soft halo
+if (BG !== 'none' && CFG.floor !== false) {   // (config "floor": false = a hanging jewel, nothing under it) soft contact shadow: a dark core where the jewel touches the floor + a wide soft halo
   ring.updateMatrixWorld(true);
   let ymin = Infinity; const pts = [];
   ring.traverse((o) => { if (!o.isMesh) return; const pa = o.geometry.attributes.position, v = new THREE.Vector3();
@@ -753,6 +777,9 @@ ring.traverse((o) => {
   if (o.name.startsWith('display')) { o.material = new THREE.MeshStandardMaterial({ color: 0x2b2927, roughness: 0.95, metalness: 0, envMapIntensity: 2.2 }); return; }
   // black lacquer in engraved letters (GLB node "lacquer"): deep glossy black enamel, never metal
   if (o.name.startsWith('lacquer')) { o.material = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03 }); return; }
+  // parts that keep their own metal when the buyer changes the alloy (GLB nodes "whitegold...", "steel..."): clasp button, bought rings
+  const own = o.name.startsWith('whitegold') ? [0xe6e4df, 0.1] : o.name.startsWith('steel') ? [0x9a9da2, 0.2] : null;
+  if (own) { o.material = new THREE.MeshStandardMaterial({ color: own[0], metalness: 1, roughness: own[1] }); o.material.onBeforeCompile = metalMat.onBeforeCompile; return; }
   if (!o.name.startsWith('diamond')) { o.material = metalMat; return; }
   // config "gem_style": "facet" (many small step-cut stones, bracelets): a crisp faceted mirror-crystal per facet instead
   // of tracing one merged mesh (rays wandered from stone to stone, and the cost made phones drop the resolution)
@@ -950,7 +977,7 @@ function fit() {
   if (CAPTURE) { radius = size * 1.75; return; }
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
   const hf = Math.atan(Math.tan(vf) * camera.aspect);
-  radius = 0.38 * size / Math.sin(Math.min(vf, hf));
+  radius = 0.38 * size / Math.sin(Math.min(vf, hf)) * (hf < vf ? (CFG.fit || 1) : 1);   // config "fit": wide pieces (a pair of earrings) step back on a narrow phone
 }
 fit();
 camera.position.set(radius * 0.6, radius * elev, radius * 0.6).setLength(radius);
@@ -984,11 +1011,12 @@ document.getElementById('rot').onclick = () => { setRot(!controls.autoRotate); s
 // one tap = the exact symmetric view, like Rhino: top (onto the stone), front (along the finger: the ring is a circle),
 // side (edge-on). The finger runs along the narrower horizontal side of the box. Tapping the same view again shows the
 // other side. The distance (zoom, 1:1) is kept; turning stops so the view stays.
-const B = box.getSize(new THREE.Vector3()), fingerX = B.x <= B.z;
+const B = box.getSize(new THREE.Vector3()), fingerX = CFG.front ? CFG.front === 'x' : B.x <= B.z;   // config "front": x | z = the side that faces the viewer (one earring)
 const VIEW = { top: new THREE.Vector3(0, 1, 0), front: fingerX ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1),
                side: fingerX ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0) };
 let viewAnim = 0, viewKey = null;
 function viewTo(key) {
+  if (window.__worn) window.__worn(false); if (window.__claspHome) window.__claspHome();
   const tgt = controls.target, d = camera.position.distanceTo(tgt), from = camera.position.clone().sub(tgt).normalize();
   let to = VIEW[key].clone();
   if (key !== 'top' && (viewKey === key ? to.dot(from) > 0 : to.dot(from) < 0)) to.negate();   // nearer side first, again = other side
@@ -1008,6 +1036,7 @@ document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => { vi
 // the page opens on a fixed view (config "view": top | front | side, default top), not on a turning jewel
 if (!CAPTURE) { const v0 = CFG.view || 'top'; if (VIEW[v0]) { viewTo(v0); viewAnim++; const tgt = controls.target, d = camera.position.distanceTo(tgt);
   let to = VIEW[v0].clone(); if (v0 === 'top') { const sd = VIEW.side.clone(); to.copy(sd).multiplyScalar(0.002).add(VIEW.top).normalize(); }
+  if (CFG.view_dir) { to.set(...CFG.view_dir).normalize(); viewKey = null; document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on')); }   // config "view_dir": [x, y, z] = a three-quarter opening (hoops: the stones face the visitor)
   camera.position.copy(to).multiplyScalar(d).add(tgt); camera.lookAt(tgt); controls.update(); } }
 window.__viewTo = viewTo; window.__viewKey = () => viewKey; window.__setRot = (on) => setRot(on);
 controls.addEventListener('start', () => { viewAnim++; viewKey = null; document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on')); });
@@ -1079,7 +1108,7 @@ function setMetal(key) {
   metalMat.color.setHex(v.c); metalMat.roughness = v.r ?? 0.1;
   document.querySelectorAll('[data-metal]').forEach((x) => x.classList.toggle('on', x.dataset.metal === key));
   document.querySelector(`[data-metal="${key}"] img`).style.filter = v.f || '';
-  metalLabels();
+  metalLabels(); if (window.__wornMetal) window.__wornMetal(key);
 }
 function openAlloys(btn) {
   const key = btn.dataset.metal, pop = document.getElementById('shades'), src = btn.querySelector('img').src;
@@ -1122,6 +1151,301 @@ document.querySelectorAll('.ctl button, .tools button, .views button').forEach((
     b.appendChild(g); setTimeout(() => g.remove(), 650);
   }
 }));
+
+// ---- worn: config "worn": {"on": "ear" | "neck" | "finger" | "wrist", "img": {"yg": file, "pt": file, "rg": file}} -----------
+// a render of the same model, true size, on the body; the metal buttons change the picture too
+if (CFG.worn && !CAPTURE) {
+  const W0 = CFG.worn, wb = document.getElementById('wornBtn'), wi = document.querySelector('#worn img');
+  const ICON = { ear: '<path d="M9 14.5a7.5 7.5 0 0 1 15 0c0 4.6-3.6 5.4-4.8 8.4-.7 2-1.9 3.3-4 3.3-2.4 0-3.9-1.5-4.2-3.7"/><path d="M13 14.4a3.6 3.6 0 0 1 7.2 0c0 2.2-2 2.6-2.4 4.4"/><circle cx="10.6" cy="27" r="2.3" fill="currentColor" stroke="none"/>',
+    neck: '<path d="M12 4v7.5c0 3.4-6.6 3.6-8.6 8.5M20 4v7.5c0 3.4 6.6 3.6 8.6 8.5"/><path d="M9.6 15.2C10.4 21.6 13.6 25 16 25s5.6-3.4 6.4-9.8" stroke-dasharray=".1 2.9" stroke-width="2.6"/>',
+    finger: '<path d="M11.5 28.5V9.2a4.5 4.5 0 0 1 9 0v19.3"/><path d="M14 8.6a2.4 2.4 0 0 1 4 0" /><path d="M10.4 18.6h11.2M10.4 21.6h11.2"/><path d="M13.6 18.4L16 15.6l2.4 2.8" fill="currentColor"/>',
+    wrist: '<path d="M10.5 28.5V17c0-2-1.8-3.4-1.8-6V6.500M21.500 28.5V17c0-2 1.800-3.4 1.800-6V6.500"/><path d="M9.800 20.500c3.200 1.700 9.200 1.700 12.400 0M9.800 23.800c3.200 1.700 9.200 1.700 12.400 0"/>' };
+  wb.querySelector('svg').innerHTML = ICON[W0.on] || ICON.finger; wb.hidden = false;
+  const url = (k) => (W0.img[k] || W0.img.yg || Object.values(W0.img)[0]) + (CFG.v ? '?v=' + CFG.v : '');
+  let cur = document.querySelector('[data-metal].on')?.dataset.metal || metalKey, on = false;
+  const put = () => { const u = url(cur), im = new Image(); im.onload = () => { wi.src = u; wi.style.opacity = 1; }; if (wi.src && !wi.src.endsWith(u)) wi.style.opacity = 0.001; im.src = u; };
+  window.__wornMetal = (k) => { cur = k; if (wi.src) put(); };
+  window.__worn = (v) => { if (v === on) return; on = v; if (v && !wi.src) put(); document.body.classList.toggle('worn', on); wb.classList.toggle('on', on); wb.setAttribute('aria-pressed', on);
+    if (on) { hideHint(); setRot(false); document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on')); } else if (viewKey) document.querySelector(`[data-view="${viewKey}"]`)?.classList.add('on'); };
+  wb.onclick = () => window.__worn(!on);
+  document.getElementById('worn').onclick = () => window.__worn(false);
+  setTimeout(put, 1500);                                                     // ready before the first tap
+  if (Q.has('worn')) window.__worn(true);
+}
+// ---- the living jewel: parts that really move answer the finger, like an object in a game ------------------------------
+// A jewel plugs in through LIVE: hit(raycaster) -> a handle on a moving part, pull(handle, point) = the finger holds it
+// there, drop(), push() = one nudge from the button, step(dt) -> true while something still moves. The page only draws
+// while it moves, at the one fixed quality (L067). Limits come from the real clearances of the file, never for show.
+let LIVE = null;
+// swinging parts: GLB nodes "swing_*" (origin = the ring they hang on, y up, front = +z), nested when one hangs on another.
+// config "motion": {"limits": [{"side": deg, "out": deg, "in": deg}, ...]} per depth
+function swingLive() {
+  const J = []; ring.traverse((o) => { if (o.name.startsWith('swing_')) { let d = 0, p = o.parent; while (p && p !== ring) { if (p.name.startsWith('swing_')) d++; p = p.parent; } J.push({ o, d, a: [0, 0], v: [0, 0], t: [0, 0] }); } });
+  if (!J.length) return null;
+  J.sort((a, b) => a.d - b.d);
+  const rad = Math.PI / 180, LIM = (CFG.motion && CFG.motion.limits) || [];
+  for (const j of J) { const l = LIM[Math.min(j.d, LIM.length - 1)] || { side: 6, out: 6, in: 6 }; j.lo = [-l.side * rad, -l.out * rad]; j.hi = [l.side * rad, l.in * rad];
+    j.up = J.find((k) => k.o === j.o.parent) || null; j.o.rotation.order = 'ZXY'; j.w = 2 * Math.PI * (j.d ? 2.0 : 1.35); j.mesh = []; j.o.traverse((m) => { if (m.isMesh) j.mesh.push(m); }); }
+  const own = (m) => { let p = m; while (p && !J.some((j) => j.o === p)) p = p.parent; return J.find((j) => j.o === p); };
+  const p = new THREE.Vector3(), c = new THREE.Vector3(), f = new THREE.Vector3(), ax = new THREE.Vector3(), q = new THREE.Quaternion(), held = { j: null, at: null, to: null };
+  const set = () => J.forEach((j) => { j.o.rotation.z = j.a[0]; j.o.rotation.x = j.a[1]; });
+  return {
+    joints: J,
+    hit(rc) { const h = rc.intersectObject(ring, true)[0]; const j = h && own(h.object); return j ? { j, at: j.o.worldToLocal(h.point.clone()), point: h.point } : null; },
+    pull(h, to) { held.j = h.j; held.at = h.at; held.to = to; },
+    drop() { held.j = null; },
+    push() { J.forEach((j, i) => { const s = 0.85 * j.w * (j.d ? -0.6 : 1); j.v[0] += s * j.hi[0]; j.v[1] += 0.5 * s * j.lo[1] * (i % 2 ? 1 : 0.7); }); },
+    sway(k) { J.forEach((j) => { if (!j.d) { j.v[0] += k * 0.5; j.v[1] += k * 0.35 * Math.sign(j.o.getWorldPosition(c).x || 1); } }); },
+    step(dt) {
+      J.forEach((j) => { j.t[0] = j.t[1] = 0; });
+      if (held.j) {      // the finger is a soft spring between the touched point and the finger: every ring above it feels it
+        held.j.o.updateWorldMatrix(true, false); p.copy(held.at).applyMatrix4(held.j.o.matrixWorld); f.copy(held.to).sub(p);
+        for (let j = held.j; j; j = j.up) { j.o.getWorldPosition(c); const r = p.clone().sub(c), L2 = Math.max(9, r.lengthSq()), tq = r.cross(f);
+          j.o.parent.getWorldQuaternion(q); j.t[0] = 420 * tq.dot(ax.set(0, 0, 1).applyQuaternion(q)) / L2; j.t[1] = 420 * tq.dot(ax.set(Math.cos(j.a[0]), Math.sin(j.a[0]), 0).applyQuaternion(q)) / L2; } }
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n; let e = 0;
+      for (let s = 0; s < n; s++) for (const j of J) for (let k = 0; k < 2; k++) {
+        const abs = j.a[k] + (j.up ? j.up.a[k] : 0);          // gravity wants every part upright, whatever the part above does
+        const acc = -j.w * j.w * abs + j.t[k] - (held.j ? 14 : 0.75) * j.v[k];
+        j.v[k] += acc * h; j.a[k] += j.v[k] * h;
+        if (j.a[k] > j.hi[k]) { j.a[k] = j.hi[k]; if (j.v[k] > 0) j.v[k] *= -0.3; }      // gold meets gold: a small dead bounce
+        if (j.a[k] < j.lo[k]) { j.a[k] = j.lo[k]; if (j.v[k] < 0) j.v[k] *= -0.3; }
+      }
+      for (const j of J) e = Math.max(e, Math.abs(j.v[0]) + Math.abs(j.v[1]), (Math.abs(j.a[0]) + Math.abs(j.a[1])) * j.w);
+      const live = held.j || e > 0.006; if (!live) J.forEach((j) => { j.a = [0, 0]; j.v = [0, 0]; });
+      set(); return !!live;
+    },
+  };
+}
+// a chain on the neck: every link a rigid part, joints that bend only as far as the real links do, a neck it cannot enter,
+// and (when the model has one) the clasp: the button sinks, the tongue slides out along its own axis, the ends part.
+// config "motion": {"chain": {pivot, pitch, slide, stage[], keys[][], lim[], leaf{}}} (keys = node offsets while opening, keys.py)
+function chainLive() {
+  const K = CFG.motion && CFG.motion.chain; if (!K) return null;
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), L = [], Rg = []; let g;
+  for (let i = 0; (g = ring.getObjectByName('metal_' + i)); i++) L.push(g);
+  for (let i = 0; (g = ring.getObjectByName('steel_' + i)); i++) Rg.push(g);
+  const n = L.length, N = n + 1, P = K.pitch, pv = V(...K.pivot), pr = pv.clone().sub(V(P)), tongue = ring.getObjectByName('metal_tongue'), leaf = ring.getObjectByName('whitegold_button'), stand = ring.getObjectByName('display');
+  const p0 = L.map((o) => o.position.clone()), q0 = L.map((o) => o.quaternion.clone()), rr = p0.map((p, i) => pr.clone().applyQuaternion(q0[i]).add(p)), rf = p0.map((p, i) => pv.clone().applyQuaternion(q0[i]).add(p));
+  const t0 = rr.map((a, i) => rf[i].clone().sub(a).normalize()), x = [], v = [], b = [], pre = []; for (let i = 0; i < N; i++) { x.push(V()); v.push(V()); b.push(V()); pre.push(V()); }
+  const nd = (i) => i < n ? rr[i] : rf[n - 1], X0 = V(1).applyQuaternion(q0[0]), r57 = rf[n - 1].clone().sub(rr[0]), r56 = rr[n - 1].clone().sub(rr[0]), M0i = L[0].matrix.clone().compose(p0[0], q0[0], V(1, 1, 1)).invert();
+  const relT = new THREE.Matrix4().compose(p0[n - 1], q0[n - 1], V(1, 1, 1)).invert().multiply(new THREE.Matrix4().compose(p0[0], q0[0], V(1, 1, 1)));
+  const lim2 = K.lim.map((a, i) => Math.min(2 * P * Math.cos(a * Math.PI / 360) - 0.05, (i + 2 < n ? rr[i + 2] : rf[n - 1]).distanceTo(rr[i]) - 0.02)), RC = V(12.4, 0.9, -1.2), RA = RC.clone().sub(V(1)), RB = RC.clone().add(V(1 - P));
+  let bvh = null, nrm = null, d0 = null; const wn = x.map(() => V()), wd = new Float64Array(N); const hitI = {}, c = V(), a = V(), e = V(), t = V(), q = new THREE.Quaternion(), Q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), one = V(1, 1, 1);
+  const dist = (p) => { const h = bvh.closestPointToPoint(p, hitI); const s = nrm[h.faceIndex * 3] * (p.x - h.point.x) + nrm[h.faceIndex * 3 + 1] * (p.y - h.point.y) + nrm[h.faceIndex * 3 + 2] * (p.z - h.point.z);
+    e.copy(p).sub(h.point); const l = e.length() || 1e-6; e.multiplyScalar((s < 0 ? -1 : 1) / l); return s < 0 ? -l : l; };
+  function wake() {      // the neck's surface, built on the first touch
+    if (bvh || !stand) return; const G = stand.geometry; bvh = G.boundsTree || new MeshBVH(G); const ix = G.index.array, ps = G.attributes.position, A = V(), B_ = V(), C = V(); nrm = new Float32Array(ix.length);
+    for (let i = 0; i < ix.length; i += 3) { A.fromBufferAttribute(ps, ix[i]); B_.fromBufferAttribute(ps, ix[i + 1]).sub(A); C.fromBufferAttribute(ps, ix[i + 2]).sub(A); B_.cross(C).normalize(); nrm[i] = B_.x; nrm[i + 1] = B_.y; nrm[i + 2] = B_.z; }
+    d0 = x.map((_, i) => Math.min(2, dist(nd(i)))); }
+  let S = 0, grab = null, demo = 0, tau = 0, dir = 0;                            // S = opening stage 0..2, tau = clock of the opening
+  const sm = (u, k0, k1) => { u = Math.min(1, Math.max(0, (u - k0) / (k1 - k0))); return u * u * (3 - 2 * u); };
+  const stage = (u) => sm(u, 0.16, 0.52) + sm(u, 0.56, 1), press = (u) => sm(u, 0, 0.14) * (1 - sm(u, 0.60, 0.70));
+  function base() { let k = 0; while (k < K.stage.length - 2 && K.stage[k + 1] < S) k++; const f = Math.min(1, Math.max(0, (S - K.stage[k]) / (K.stage[k + 1] - K.stage[k]))), A = K.keys[k], B_ = K.keys[k + 1];
+    for (let i = 0; i < N; i++) b[i].set(A[i * 3] + f * (B_[i * 3] - A[i * 3]), A[i * 3 + 1] + f * (B_[i * 3 + 1] - A[i * 3 + 1]), A[i * 3 + 2] + f * (B_[i * 3 + 2] - A[i * 3 + 2])); }
+  const seg = (i, j) => c.copy(nd(j)).add(x[j]).sub(nd(i)).sub(x[i]);
+  const turn = (i, out) => out.setFromUnitVectors(t0[i], t.copy(rf[i]).add(x[i + 1]).sub(rr[i]).sub(x[i]).normalize());
+  function solve() {
+    const IT = grab ? 44 : 20, G = Math.floor(IT * 0.5);
+    // the neck under every joint: its nearest surface, looked up once per step
+    if (bvh) for (let i = 0; i < N; i++) { const d = dist(a.copy(nd(i)).add(x[i])); wn[i].copy(e); wd[i] = x[i].dot(e) + d0[i] - d; }
+    for (let k = 0; k < IT; k++) {
+      // the finger is only as strong as the chain allows: it leads the first passes, the real joints have the last word
+      if (grab && k < G) { const w0 = 0.16 * (grab.k ?? 1); for (const [i, w] of [[grab.i, 1 - grab.f], [grab.i + 1, grab.f]]) x[i].addScaledVector(e.copy(grab.x[i - grab.i]).add(grab.d).sub(x[i]), w0 * (0.4 + w)); }
+      for (let s = 0; s < n - 1; s++) { const i = k & 1 ? n - 2 - s : s; seg(i, i + 2); const l = c.length(), w = (lim2[i] - l) / l; if (w > 0) { c.multiplyScalar(w * 0.5); x[i].addScaledVector(c, -0.5); x[i + 2].addScaledVector(c, 0.5); a.copy(nd(i)).add(x[i]).add(nd(i + 2)).add(x[i + 2]).multiplyScalar(0.5).sub(nd(i + 1)).sub(x[i + 1]); x[i + 1].addScaledVector(a, 0.10); x[i].addScaledVector(a, -0.05); x[i + 2].addScaledVector(a, -0.05); } }
+      for (let s = 0; s < n; s++) { const i = k & 1 ? n - 1 - s : s; c.copy(rf[i]).add(x[i + 1]).sub(rr[i]).sub(x[i]); const l = c.length(); c.multiplyScalar(0.5 * (1 - P / l)); x[i].add(c); x[i + 1].sub(c); }
+      if (S <= 1) { turn(0, Q0); for (const [i, r] of [[N - 1, r57], [N - 2, r56]]) { a.copy(r).addScaledVector(X0, -S * K.slide).applyQuaternion(Q0).add(rr[0]).add(x[0]).sub(nd(i)).sub(x[i]); x[i].addScaledVector(a, 0.5); x[0].addScaledVector(a, -0.5); x[1].addScaledVector(a, -0.25); } }
+      if (bvh && (k % 5 === 4 || k === IT - 3)) for (let i = 0; i < N; i++) { const d = x[i].dot(wn[i]) - wd[i]; if (d < 0) x[i].addScaledVector(wn[i], -d); }
+    }
+    // pulled past what the joints give: the finger slips instead of bending gold
+    if (grab) { let over = 0; for (let i = 0; i < n - 1; i++) { seg(i, i + 2); over = Math.max(over, lim2[i] - c.length()); } for (let i = 0; i < n; i++) { c.copy(rf[i]).add(x[i + 1]).sub(rr[i]).sub(x[i]); over = Math.max(over, Math.abs(c.length() - P)); } grab.k = Math.min(1, Math.max(0.02, (grab.k ?? 1) * (over > 0.12 ? 0.8 : 1.04))); }
+  }
+  function pose() {
+    for (let i = 0; i < n; i++) { turn(i, q); L[i].quaternion.copy(q).multiply(q0[i]); L[i].position.copy(rr[i]).add(x[i]).sub(a.copy(pr).applyQuaternion(L[i].quaternion)); }
+    for (let i = 0; i < Rg.length; i++) { const A = RA.clone().applyQuaternion(L[i].quaternion).add(L[i].position), B_ = RB.clone().applyQuaternion(L[i + 1].quaternion).add(L[i + 1].position), u = B_.clone().sub(A).normalize(), h = V(0, 1).applyQuaternion(L[i].quaternion).add(V(0, 1).applyQuaternion(L[i + 1].quaternion)).normalize();
+      h.addScaledVector(u, -h.dot(u)).normalize(); m4.makeBasis(u, h, u.clone().cross(h)); Rg[i].quaternion.setFromRotationMatrix(m4); Rg[i].position.copy(A).add(B_).multiplyScalar(0.5).sub(a.copy(RC).applyQuaternion(Rg[i].quaternion)); }
+    if (tongue) { const u = Math.min(1, S) * K.slide; a.set(-u, 0, 0).applyQuaternion(L[0].quaternion).add(L[0].position); m4.compose(L[n - 1].position, L[n - 1].quaternion, one).multiply(relT); m4.decompose(tongue.position, tongue.quaternion, e); const w = sm(S, 1, 1.25); tongue.position.lerp(a, 1 - w); tongue.quaternion.slerp(L[0].quaternion, 1 - w); }
+    if (leaf && K.leaf) { const s = press(tau), D = K.leaf; q.setFromAxisAngle(a.set(-D.dir[1], 0, -D.dir[0]), -Math.asin((D.t - D.a) * s / D.L)); c.set(D.piv[0], D.piv[2], -D.piv[1]); a.copy(c).applyQuaternion(q).negate().add(c); a.y += D.a * s; leaf.position.copy(a.applyQuaternion(L[0].quaternion)).add(L[0].position); leaf.quaternion.copy(L[0].quaternion).multiply(q); }
+  }
+  let lit = null; const lr = new THREE.Ray();
+  return {
+    x, L, get S() { return S; },
+    hit(rc) {
+      wake(); const h = rc.intersectObjects(leaf ? [...L, leaf] : L, false)[0]; if (!h) return null;
+      if (stand && stand.visible && stand.material.opacity > 0.5) { lr.copy(rc.ray); lr.origin.sub(ring.position); const s = bvh.raycastFirst(lr, THREE.DoubleSide); if (s && s.distance < h.distance - 1) return null; }
+      if (h.object === leaf) return { tap: true };
+      const i = L.indexOf(h.object), p = ring.worldToLocal(h.point.clone()); seg(i, i + 1); const f = Math.min(1, Math.max(0, p.sub(nd(i)).sub(x[i]).dot(c) / c.lengthSq()));
+      return { i, f, point: h.point, from: h.point.clone(), x: [x[i].clone(), x[i + 1].clone()], lift: rc.ray.direction.clone().multiplyScalar(-4) };
+    },
+    pull(h, to) { demo = 0; grab = h; h.d = to.clone().sub(h.from).clampLength(0, 60).add(h.lift); },
+    drop() { grab = null; },
+    push() { wake(); if (!grab) demo = 1.5; },                                   // a lift at the front, like a hand picking it up
+    clasp: tongue ? { toggle() { wake(); dir = dir > 0 || (dir === 0 && tau > 0.5) ? -1 : 1; grab = null; demo = 0; return dir > 0; }, get open() { return dir ? dir > 0 : tau > 0.5; }, at: () => ring.localToWorld(rr[0].clone()), back: () => V(0, -1).applyQuaternion(q0[0]), shut() { dir = -1; } } : null,
+    stand,
+    step(dt) {
+      if (dir) { tau = Math.min(1, Math.max(0, tau + dir * dt / 3.0)); if (tau === 0 || tau === 1) dir = 0; }
+      S = stage(tau); base();
+      if (demo > 0) { demo -= dt; const u = 1 - demo / 1.5, i = n >> 1; grab = demo > 0.45 ? { i, f: 0.5, x: [V(), V()], d: V(9 * Math.sin(u * 9), 8 * sm(u, 0, 0.45), 9 * sm(u, 0, 0.4)) } : null; }
+      const m = Math.max(1, Math.ceil(dt * 90)), h = dt / m, w2 = 95, cd = grab ? 9 : 5.2; let live = 0;
+      for (let s = 0; s < m; s++) {
+        for (let i = 0; i < N; i++) { v[i].addScaledVector(e.copy(x[i]).sub(b[i]), -w2 * h).multiplyScalar(Math.max(0, 1 - cd * h)); pre[i].copy(x[i]); x[i].addScaledVector(v[i], h); }
+        solve();
+        for (let i = 0; i < N; i++) v[i].copy(x[i]).sub(pre[i]).multiplyScalar(1 / h).clampLength(0, 500);
+      }
+      let far = 0; for (let i = 0; i < N; i++) { live = Math.max(live, v[i].length()); far = Math.max(far, x[i].distanceTo(b[i])); }
+      if (!grab && !dir && live < 6) for (let i = 0; i < N; i++) x[i].lerp(b[i], Math.min(1, 3 * dt));       // the last fraction of a millimetre settles softly
+      const on = dir || grab || demo > 0 || live > 0.35 && far > 0.02 || far > 0.04; if (!on) { for (let i = 0; i < N; i++) { v[i].set(0, 0, 0); if (S === 0) x[i].set(0, 0, 0); } }
+      pose(); return !!on;
+    },
+  };
+}
+// a hinged jewel (hoop earring, bangle): GLB node "door_front" with its origin on the hinge pin. It opens as far as the real
+// halves do without touching, stays where the hand leaves it and clicks shut near the end.
+// config "motion": {"door": {"open": deg, "close": +1 | -1}}  (sign of the opening turn round +z)
+function doorLive() {
+  const K = CFG.motion && CFG.motion.door, o = K && ring.getObjectByName('door_front'); if (!o) return null;
+  const rad = Math.PI / 180, A = K.open * rad, sg = K.sign ?? -1, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), c = V(), p = V(), bb = new THREE.Box3().setFromObject(ring), mid = bb.getCenter(V());
+  let a = 0, v = 0, held = null, goal = null, demo = 0;
+  return {
+    get a() { return a; },
+    hit(rc) { const h = rc.intersectObject(ring, true)[0]; if (!h) return null; let q = h.object; while (q && q !== o) q = q.parent; return q ? { at: o.worldToLocal(h.point.clone()), point: h.point } : null; },
+    pull(h, to) { held = { at: h.at, to }; goal = null; demo = 0; },
+    drop() { held = null; if (a < 5 * rad) goal = 0; },
+    push() { if (!held) demo = 2.2; },
+    clasp: { toggle() { goal = goal === null ? (a > 0.5 * A ? 0 : A) : goal > 0 ? 0 : A; demo = 0; held = null; return goal > 0; }, get open() { return goal === null ? a > 0.5 * A : goal > 0; }, at: () => mid.clone(), back: () => VIEW.front.clone(), shut() { goal = 0; }, r: [30, 25] },
+    stand: null,
+    step(dt) {
+      if (demo > 0) { demo -= dt; goal = demo > 1.1 ? 0.55 * A : 0; }
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (let s = 0; s < n; s++) {
+        let f = 0;
+        if (held) { o.updateWorldMatrix(true, false); o.getWorldPosition(c); p.copy(held.at).applyMatrix4(o.matrixWorld).sub(c); const t = held.to.clone().sub(c), e = sg * (Math.atan2(t.y, t.x) - Math.atan2(p.y, p.x)); let d = Math.atan2(Math.sin(e), Math.cos(e)); if (a < 0.5 * rad && d < 2.5 * rad) d = 0; f = 300 * d - 30 * v; }      // the catch holds until the hand really pulls
+        else if (goal !== null) f = 42 * (goal - a) - 11 * v; else f = -9 * v;
+        v += f * h; a += v * h;
+        if (a > A) { a = A; if (v > 0) v *= -0.2; } if (a < 0) { a = 0; if (v < 0) v = 0; }
+        o.rotation.z = sg * a;
+      }
+      if (goal !== null && Math.abs(goal - a) < 0.0008 && Math.abs(v) < 0.004) { a = goal; v = 0; o.rotation.z = sg * a; if (demo <= 0) { const g = goal; goal = null; if (g === 0) a = 0; } }
+      return !!held || demo > 0 || goal !== null || Math.abs(v) > 0.004;
+    },
+  };
+}
+// a bracelet of hinged links: one kind of hinge, all axes parallel, so it moves in one plane exactly like the real one.
+// config "motion": {"bracelet": {pitch, slide, lim: [deg back, deg inward], press, pin, seq, stage, keys, box, tongue}} from
+// showcase_ui/live/bkeys.py; GLB nodes <part>_<k>, diamond_<k>_<j>, lacquer_<k> (k = number of the part)
+function braceletLive() {
+  const K = CFG.motion && CFG.motion.bracelet; if (!K) return null;
+  const G = {}; ring.children.concat(ring.children.flatMap((c) => c.children)).forEach((o) => { const m = /^(?:link_[AB]|clasp_box|clasp_tongue|lever_[LR]|lever_pins|lacquer|diamond)_(\d+)/.exec(o.name); if (m) (G[m[1]] = G[m[1]] || []).push(o); });
+  const N = K.seq.length, P = K.pitch, rad = Math.PI / 180, M4 = () => new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), Z = new THREE.Vector3(0, 0, 1), k0 = K.keys[0], R0 = (i) => [k0[2 * i], k0[2 * i + 1]];
+  const rest = {}; for (const k in G) rest[k] = G[k].map((o) => { o.updateMatrix(); o.matrixAutoUpdate = false; return o.matrix.clone(); });
+  const x = new Float64Array(2 * N), v = new Float64Array(2 * N), b = new Float64Array(2 * N), pre = new Float64Array(2 * N), lo = K.lim[0] * rad * K.sense, hi = K.lim[1] * rad * K.sense, LO = Math.min(lo, hi), HI = Math.max(lo, hi); x.set(k0); b.set(k0);
+  const phi0 = []; for (let i = 0; i < N; i++) { const a = R0(i), c = R0((i + 1) % N); phi0.push(Math.atan2(c[1] - a[1], c[0] - a[0])); }
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), sm = (u, a, c) => { u = Math.min(1, Math.max(0, (u - a) / (c - a))); return u * u * (3 - 2 * u); };
+  let S = 0, tau = 0, dir = 0, grab = null, demo = 0, rb = 0, rt = 0;
+  const stage = (u) => sm(u, 0.18, 0.5) + sm(u, 0.54, 1), press = (u) => sm(u, 0.02, 0.16) * (1 - sm(u, 0.5, 0.62));
+  const len = (i) => i ? P : 3 * P + Math.min(1, S) * K.slide, ang = (i) => { const j = (i + 1) % N; return Math.atan2(x[2 * j + 1] - x[2 * i + 1], x[2 * j] - x[2 * i]); };
+  function base() { let k = 0; while (k < K.stage.length - 2 && K.stage[k + 1] < S) k++; const f = Math.min(1, Math.max(0, (S - K.stage[k]) / (K.stage[k + 1] - K.stage[k]))), A = K.keys[k], B = K.keys[k + 1]; for (let i = 0; i < 2 * N; i++) b[i] = A[i] + f * (B[i] - A[i]); rb = K.box[k] + f * (K.box[k + 1] - K.box[k]); rt = K.tongue[k] + f * (K.tongue[k + 1] - K.tongue[k]); }
+  function solve() {
+    const IT = grab ? 60 : 30, open = S > 1;
+    for (let it = 0; it < IT; it++) {
+      if (grab && it < IT * 0.6) for (const [i, w] of grab.w) { x[2 * i] += 0.2 * grab.k * w * (grab.x[i][0] + grab.d[0] - x[2 * i]); x[2 * i + 1] += 0.2 * grab.k * w * (grab.x[i][1] + grab.d[1] - x[2 * i + 1]); }
+      for (let s = 0; s < N; s++) {                 // a hinge bends only between its two stops
+        const j = it & 1 ? N - 1 - s : s; if (open && j < 2) continue; const i = (j + N - 1) % N, l = (j + 1) % N;
+        const ax = x[2 * j] - x[2 * i], ay = x[2 * j + 1] - x[2 * i + 1], cx = x[2 * l] - x[2 * j], cy = x[2 * l + 1] - x[2 * j + 1], t = Math.atan2(ax * cy - ay * cx, ax * cx + ay * cy), e = t > HI ? t - HI : t < LO ? t - LO : 0; if (!e) continue;
+        const la = ax * ax + ay * ay, lc = cx * cx + cy * cy, g0x = -ay / la, g0y = ax / la, g2x = -cy / lc, g2y = cx / lc, g1x = -g0x - g2x, g1y = -g0y - g2y, q = 0.8 * e / (g0x * g0x + g0y * g0y + g1x * g1x + g1y * g1y + g2x * g2x + g2y * g2y);
+        x[2 * i] -= q * g0x; x[2 * i + 1] -= q * g0y; x[2 * j] -= q * g1x; x[2 * j + 1] -= q * g1y; x[2 * l] -= q * g2x; x[2 * l + 1] -= q * g2y;
+      }
+      for (let s = 0; s < N; s++) { const i = it & 1 ? N - 1 - s : s; if (open && i === 0) continue; const j = (i + 1) % N, dx = x[2 * j] - x[2 * i], dy = x[2 * j + 1] - x[2 * i + 1], l = Math.hypot(dx, dy) || 1e-6, w = 0.5 * (l - len(i)) / l; x[2 * i] += w * dx; x[2 * i + 1] += w * dy; x[2 * j] -= w * dx; x[2 * j + 1] -= w * dy; }
+    }
+    if (grab) { let over = 0; for (let i = open ? 1 : 0; i < N; i++) { const j = (i + 1) % N; over = Math.max(over, Math.abs(Math.hypot(x[2 * j] - x[2 * i], x[2 * j + 1] - x[2 * i + 1]) - len(i))); } grab.k = Math.min(1, Math.max(0.02, grab.k * (over > 0.05 ? 0.8 : 1.05))); }      // the hand slips before gold would bend
+  }
+  const A_ = M4(), B_ = M4(), C_ = M4(), D_ = M4(), q = new THREE.Quaternion(), pv = new THREE.Vector3();
+  const rigid = (i, da, rx, ry) => { q.setFromAxisAngle(Z, da); A_.compose(pv.set(x[2 * i], x[2 * i + 1], 0), q, one); return A_.multiply(B_.makeTranslation(-rx, -ry, 0)); };
+  const put = (k, M) => (G[k] || []).forEach((o, j) => { o.matrix.copy(M).multiply(rest[k][j]); o.matrixWorldNeedsUpdate = true; });
+  function pose() {
+    for (let i = 1; i < N; i++) { const r = R0(i); put(K.seq[i], rigid(i, wrap(ang(i) - phi0[i]), r[0], r[1])); }
+    const w = sm(S, 1, 1.12), d0 = wrap(ang(0) - phi0[0]), dB = wrap(ang(N - 1) - phi0[N - 1]) + rb, dT = wrap(ang(1) - phi0[1]) + rt, fB = d0 + w * wrap(dB - d0), fT = d0 + w * wrap(dT - d0);
+    let r = R0(0); const box = rigid(0, fB, r[0], r[1]).clone(); put(0, box); put(4, box);
+    const pr = press(tau) * K.press * rad;                                       // the two levers are pressed on their pins
+    for (const [k, sy] of [[2, 1], [3, -1]]) { const a = sy * pr; C_.makeTranslation(K.pin[0], 0, -sy * K.pin[1]).multiply(D_.makeRotationY(a)).multiply(B_.makeTranslation(-K.pin[0], 0, sy * K.pin[1])); (G[k] || []).forEach((o, j) => { o.matrix.copy(box).multiply(rest[k][j]).multiply(C_); o.matrixWorldNeedsUpdate = true; }); }
+    r = R0(1); put(1, rigid(1, fT, r[0], r[1]));
+  }
+  const own = new Map(); for (const k in G) for (const o of G[k]) o.traverse((m) => own.set(m, +k)); const meshes = [...own.keys()].filter((m) => m.isMesh), at = {}; K.seq.forEach((k, i) => { at[k] = i; });
+  return {
+    x, G, get S() { return S; }, bend: () => { const r = []; for (let j = S > 1 ? 2 : 0; j < N; j++) r.push(wrap(ang(j) - ang((j + N - 1) % N)) / rad * K.sense); return [Math.min(...r), Math.max(...r)]; },
+    hit(rc) {
+      const h = rc.intersectObjects(meshes, false)[0]; if (!h) return null; const k = own.get(h.object), i = at[k] ?? 0, p = ring.worldToLocal(h.point.clone()); let W;
+      if (i === 0) W = S > 1 ? (k === 1 ? [[1, 1]] : [[0, 1]]) : [[0, 0.5], [1, 0.5]]; else W = [[i, 0.6], [(i + 1) % N, 0.6]];
+      const X = {}; for (const [n] of W) X[n] = [x[2 * n], x[2 * n + 1]]; return { w: W, x: X, d: [0, 0], k: 1, point: h.point, from: p };
+    },
+    pull(h, to) { demo = 0; grab = h; const p = ring.worldToLocal(to.clone()); let dx = p.x - h.from.x, dy = p.y - h.from.y; const l = Math.hypot(dx, dy), m = l > 30 ? 30 / l : 1; h.d = [dx * m, dy * m]; },
+    drop() { grab = null; },
+    push() { if (!grab) demo = 1.6; },
+    clasp: { toggle() { dir = dir > 0 || (dir === 0 && tau > 0.5) ? -1 : 1; grab = null; demo = 0; return dir > 0; }, get open() { return dir ? dir > 0 : tau > 0.5; }, at: () => ring.localToWorld(new THREE.Vector3((x[0] + x[2]) / 2, (x[1] + x[3]) / 2, 0)), back: () => new THREE.Vector3(0.10, -0.62, 0.78), shut() { dir = -1; }, r: [27, 21] },
+    stand: null,
+    step(dt) {
+      if (dir) { tau = Math.min(1, Math.max(0, tau + dir * dt / 3.2)); if (tau === 0 || tau === 1) dir = 0; }
+      S = stage(tau); base();
+      if (demo > 0) { demo -= dt; const u = 1 - demo / 1.6, i = N >> 1, s = Math.sin(Math.min(1, u / 0.75) * Math.PI); grab = demo > 0.4 ? { w: [[i, 0.6], [i + 1, 0.6]], x: { [i]: [b[2 * i], b[2 * i + 1]], [i + 1]: [b[2 * i + 2], b[2 * i + 3]] }, d: [5 * Math.sin(u * 8), -11 * s], k: 1 } : null; }
+      const m = Math.max(1, Math.ceil(dt * 90)), h = dt / m, w2 = 90, cd = grab ? 9 : 4.6; let live = 0, far = 0;
+      for (let s = 0; s < m; s++) {
+        for (let i = 0; i < 2 * N; i++) { v[i] = (v[i] - w2 * h * (x[i] - b[i])) * Math.max(0, 1 - cd * h); pre[i] = x[i]; x[i] += v[i] * h; }
+        solve(); for (let i = 0; i < 2 * N; i++) v[i] = Math.max(-500, Math.min(500, (x[i] - pre[i]) / h));
+      }
+      for (let i = 0; i < 2 * N; i++) { live = Math.max(live, Math.abs(v[i])); far = Math.max(far, Math.abs(x[i] - b[i])); }
+      if (!grab && !dir && live < 6) for (let i = 0; i < 2 * N; i++) x[i] += (b[i] - x[i]) * Math.min(1, 3 * dt);
+      const on = dir || grab || demo > 0 || (live > 0.35 && far > 0.02) || far > 0.04; if (!on) { v.fill(0); x.set(b); }
+      pose(); return !!on;
+    },
+  };
+}
+// round stones are traced in their own frame: when the part that carries them moves, the frame moves along
+const gemRide = [];
+function rideGems() {
+  if (!gemRide.length) ring.traverse((o) => { const u = o.isMesh && o.material.uniforms; if (u && u.gC) gemRide.push({ o, inv: o.matrixWorld.clone().invert(), r: [u.gC, u.gU, u.gW, u.gA].map((t) => t.value.clone()), was: o.matrixWorld.clone() }); });
+  const D = new THREE.Matrix4(); ring.updateMatrixWorld();
+  for (const g of gemRide) { if (g.was.equals(g.o.matrixWorld)) continue; g.was.copy(g.o.matrixWorld); D.multiplyMatrices(g.o.matrixWorld, g.inv); const u = g.o.material.uniforms; [u.gC, u.gU, u.gW, u.gA].forEach((t, i) => { t.value.copy(g.r[i]); if (i) t.value.transformDirection(D); else t.value.applyMatrix4(D); }); }
+}
+if (!CAPTURE) LIVE = chainLive() || braceletLive() || doorLive() || swingLive();
+if (LIVE) {
+  const btn = document.getElementById('move'), tip = document.getElementById('moveTip'), el = renderer.domElement, rc = new THREE.Raycaster(), m2 = new THREE.Vector2(), pl = new THREE.Plane(), nv = new THREE.Vector3(), to = new THREE.Vector3();
+  let on = false, h = null, pid = null, running = false, tipT = 0, last = 0, az = null, aw = 0;
+  btn.hidden = false; btn.classList.add('call');
+  ring.updateMatrixWorld(true); rideGems();                                    // remember every stone at rest
+  const ray = (e) => { const r = el.getBoundingClientRect(); rc.setFromCamera(m2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera); };
+  // a fingertip is wider than a thin chain: look around the touched point too
+  const find = (e) => { for (const [dx, dy] of e.pointerType === 'mouse' ? [[0, 0]] : [[0, 0], [0, -9], [0, 9], [-9, 0], [9, 0], [0, -17], [0, 17], [-15, 0], [15, 0]]) { ray({ clientX: e.clientX + dx, clientY: e.clientY + dy }); const g = LIVE.hit(rc); if (g) return g; } return null; };
+  const run = () => { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); };
+  const tick = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; const live = dt > 0 ? LIVE.step(dt) : true; rideGems(); window.__markDirty(2); if (live) requestAnimationFrame(tick); else running = false; };
+  const say = (i) => { tip.textContent = T[LANG][i] ?? T.en[i]; tip.hidden = false; clearTimeout(tipT); requestAnimationFrame(() => tip.classList.remove('fade')); tipT = setTimeout(() => tip.classList.add('fade'), 3600); };
+  const setMove = (v) => { on = v; btn.classList.toggle('on', on); btn.classList.remove('call'); btn.setAttribute('aria-pressed', on); clearTimeout(tipT); tip.classList.add('fade');
+    if (on) { hideHint(); if (realOn) document.getElementById('toast').classList.add('fade'); say(25); LIVE.push(); run(); } else if (h) { h = null; LIVE.drop(); } };
+  btn.onclick = () => setMove(!on);
+  // the moving part is caught before the camera control sees the touch; anywhere else the finger still turns the jewel
+  view.addEventListener('pointerdown', (e) => { if (!on || h || e.target !== el || e.button > 0) return; const g = find(e); if (!g) return;
+    if (g.tap) { e.stopPropagation(); document.getElementById('clasp').click(); return; }
+    e.stopPropagation(); h = g; pid = e.pointerId; try { el.setPointerCapture(pid); } catch {} pl.setFromNormalAndCoplanarPoint(camera.getWorldDirection(nv), g.point); LIVE.pull(h, g.point.clone()); tip.classList.add('fade'); el.style.cursor = 'grabbing'; run(); }, true);
+  addEventListener('pointermove', (e) => { if (h && e.pointerId === pid) { ray(e); if (rc.ray.intersectPlane(pl, to)) LIVE.pull(h, to.clone()); } else if (on && !LIVE.clasp && e.pointerType === 'mouse' && e.target === el && !e.buttons) { ray(e); el.style.cursor = LIVE.hit(rc) ? 'grab' : ''; } });
+  const up = (e) => { if (h && e.pointerId === pid) { h = null; LIVE.drop(); el.style.cursor = ''; } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  // turning the jewel by hand shakes it a little, the way it would on the ear
+  controls.addEventListener('change', () => { if (!on || !LIVE.sway) return; const a = controls.getAzimuthalAngle(); if (az !== null) { let d = a - az; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; if (Math.abs(d) < 0.5) { LIVE.sway(THREE.MathUtils.clamp((d - aw) * 3, -0.25, 0.25)); aw = d; run(); } } az = a; });
+  // the clasp: the camera comes in to the back of the lock, the neck steps aside, the lock opens; a second tap closes it
+  if (LIVE.clasp) {
+    const cb = document.getElementById('clasp'), K = LIVE.clasp, st = LIVE.stand; let mode = false, back = 0; cb.hidden = false;
+    if (st) st.material.transparent = true;
+    const fade = (to) => { if (!st) return; st.visible = true; const f0 = st.material.opacity, s0 = performance.now(), go = (now) => { const k = Math.min(1, (now - s0) / 700); st.material.opacity = f0 + (to - f0) * k; if (k === 1) st.visible = to > 0; window.__markDirty(2); if (k < 1 && (to > 0) === !mode) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+    const fly = (tg, d1, dist) => { const id = ++viewAnim, g0 = controls.target.clone(), v0 = camera.position.clone().sub(g0), l0 = v0.length(), u0 = v0.normalize(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion().setFromUnitVectors(u0, d1), s0 = performance.now();
+      const go = (now) => { if (id !== viewAnim) return; const k = Math.min(1, (now - s0) / 1300), e = k * k * (3 - 2 * k), dir = u0.clone().applyQuaternion(qa.identity().slerp(qb, e)); controls.target.copy(g0).lerp(tg, e); camera.position.copy(controls.target).addScaledVector(dir, l0 * Math.pow(dist / l0, e)); camera.lookAt(controls.target); window.__markDirty(2); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+    const show = (v) => { mode = v; cb.classList.toggle('on', v); cb.setAttribute('aria-pressed', v); };
+    const closeUp = () => { const vf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), d = K.back(); d.y += 0.12; fly(K.at(), d.normalize(), Math.max((K.r ? K.r[0] : 35) / (vf * camera.aspect), (K.r ? K.r[1] : 26) / vf)); };
+    const home = () => { fit(); fly(new THREE.Vector3(), VIEW.front.clone(), radius); viewKey = 'front'; document.querySelector('[data-view=front]').classList.add('on'); };
+    window.__claspHome = () => { clearTimeout(back); if (!mode && controls.target.lengthSq() < 1e-6) return; viewAnim++; if (K.open) K.shut(); show(false); fade(1); const d = camera.position.clone().sub(controls.target).normalize(); controls.target.set(0, 0, 0); fit(); camera.position.copy(d).multiplyScalar(radius); run(); };
+    cb.onclick = () => { if (window.__worn) window.__worn(false); clearTimeout(back); setRot(false); hideHint(); if (realOn) setReal(false); document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on'));
+      if (!mode) { show(true); fade(0); closeUp(); back = setTimeout(() => { K.toggle(); run(); say(28); }, 1500); }
+      else { if (K.open) K.toggle(); run(); tip.classList.add('fade'); show(false); back = setTimeout(() => { fade(1); home(); }, 3300); } };
+  }
+  window.__live = LIVE;
+}
 
 const res = new THREE.Vector2();
 function draw() {

@@ -282,5 +282,14 @@
    ]
   }
  ],
- "v": "1798022376"
+ "v": "1798048222",
+ "worn": {
+  "on": "neck",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }

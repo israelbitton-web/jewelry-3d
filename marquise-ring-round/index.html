@@ -11,7 +11,7 @@
 <meta property="og:title" content="טבעת מרקיזה - עגולה">
 <meta property="og:description" content="מרקיזה 9.02 קראט · מידה 48 · זהב 18K">
 <meta property="og:url" content="https://israelbitton-web.github.io/jewelry-3d/marquise-ring-round/">
-<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/marquise-ring-round/preview.jpg?v=1798047830">
+<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/marquise-ring-round/preview.jpg?v=1798048222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -323,7 +323,7 @@ const CAPTURE = Q.has('capture');
 const CSIZE = +(Q.get('size') || 1080);
 if (CAPTURE) document.body.classList.add('capture');
 const CFG = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
-const BUILD = '1798047830';
+const BUILD = '1798048222';
 if (CFG.v && BUILD !== '__BUILD__' && CFG.v !== BUILD && Q.get('r') !== CFG.v) { const u = new URL(location.href); u.searchParams.set('r', CFG.v); location.replace(u); }
 // language: every text on the page in one table; the switch (he / fr / en) rewrites all of it, details included.
 // start = ?lang=, then the visitor's last choice, then config "lang" ("auto" = the phone's language; default Hebrew)
@@ -1292,16 +1292,124 @@ function chainLive() {
     },
   };
 }
-if (!CAPTURE) LIVE = chainLive() || swingLive();
+// a hinged jewel (hoop earring, bangle): GLB node "door_front" with its origin on the hinge pin. It opens as far as the real
+// halves do without touching, stays where the hand leaves it and clicks shut near the end.
+// config "motion": {"door": {"open": deg, "close": +1 | -1}}  (sign of the opening turn round +z)
+function doorLive() {
+  const K = CFG.motion && CFG.motion.door, o = K && ring.getObjectByName('door_front'); if (!o) return null;
+  const rad = Math.PI / 180, A = K.open * rad, sg = K.sign ?? -1, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), c = V(), p = V(), bb = new THREE.Box3().setFromObject(ring), mid = bb.getCenter(V());
+  let a = 0, v = 0, held = null, goal = null, demo = 0;
+  return {
+    get a() { return a; },
+    hit(rc) { const h = rc.intersectObject(ring, true)[0]; if (!h) return null; let q = h.object; while (q && q !== o) q = q.parent; return q ? { at: o.worldToLocal(h.point.clone()), point: h.point } : null; },
+    pull(h, to) { held = { at: h.at, to }; goal = null; demo = 0; },
+    drop() { held = null; if (a < 5 * rad) goal = 0; },
+    push() { if (!held) demo = 2.2; },
+    clasp: { toggle() { goal = goal === null ? (a > 0.5 * A ? 0 : A) : goal > 0 ? 0 : A; demo = 0; held = null; return goal > 0; }, get open() { return goal === null ? a > 0.5 * A : goal > 0; }, at: () => mid.clone(), back: () => VIEW.front.clone(), shut() { goal = 0; }, now: true },
+    stand: null,
+    step(dt) {
+      if (demo > 0) { demo -= dt; goal = demo > 1.1 ? 0.55 * A : 0; }
+      const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+      for (let s = 0; s < n; s++) {
+        let f = 0;
+        if (held) { o.updateWorldMatrix(true, false); o.getWorldPosition(c); p.copy(held.at).applyMatrix4(o.matrixWorld).sub(c); const t = held.to.clone().sub(c), e = sg * (Math.atan2(t.y, t.x) - Math.atan2(p.y, p.x)); let d = Math.atan2(Math.sin(e), Math.cos(e)); if (a < 0.5 * rad && d < 2.5 * rad) d = 0; f = 300 * d - 30 * v; }      // the catch holds until the hand really pulls
+        else if (goal !== null) f = 42 * (goal - a) - 11 * v; else f = -9 * v;
+        v += f * h; a += v * h;
+        if (a > A) { a = A; if (v > 0) v *= -0.2; } if (a < 0) { a = 0; if (v < 0) v = 0; }
+        o.rotation.z = sg * a;
+      }
+      if (goal !== null && Math.abs(goal - a) < 0.0008 && Math.abs(v) < 0.004) { a = goal; v = 0; o.rotation.z = sg * a; if (demo <= 0) { const g = goal; goal = null; if (g === 0) a = 0; } }
+      return !!held || demo > 0 || goal !== null || Math.abs(v) > 0.004;
+    },
+  };
+}
+// a bracelet of hinged links: one kind of hinge, all axes parallel, so it moves in one plane exactly like the real one.
+// config "motion": {"bracelet": {pitch, slide, lim: [deg back, deg inward], press, pin, seq, stage, keys, box, tongue}} from
+// showcase_ui/live/bkeys.py; GLB nodes <part>_<k>, diamond_<k>_<j>, lacquer_<k> (k = number of the part)
+function braceletLive() {
+  const K = CFG.motion && CFG.motion.bracelet; if (!K) return null;
+  const G = {}; ring.children.concat(ring.children.flatMap((c) => c.children)).forEach((o) => { const m = /^(?:link_[AB]|clasp_box|clasp_tongue|lever_[LR]|lever_pins|lacquer|diamond)_(\d+)/.exec(o.name); if (m) (G[m[1]] = G[m[1]] || []).push(o); });
+  const N = K.seq.length, P = K.pitch, rad = Math.PI / 180, M4 = () => new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), Z = new THREE.Vector3(0, 0, 1), k0 = K.keys[0], R0 = (i) => [k0[2 * i], k0[2 * i + 1]];
+  const rest = {}; for (const k in G) rest[k] = G[k].map((o) => { o.updateMatrix(); o.matrixAutoUpdate = false; return o.matrix.clone(); });
+  const x = new Float64Array(2 * N), v = new Float64Array(2 * N), b = new Float64Array(2 * N), pre = new Float64Array(2 * N), lo = K.lim[0] * rad * K.sense, hi = K.lim[1] * rad * K.sense, LO = Math.min(lo, hi), HI = Math.max(lo, hi); x.set(k0); b.set(k0);
+  const phi0 = []; for (let i = 0; i < N; i++) { const a = R0(i), c = R0((i + 1) % N); phi0.push(Math.atan2(c[1] - a[1], c[0] - a[0])); }
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), sm = (u, a, c) => { u = Math.min(1, Math.max(0, (u - a) / (c - a))); return u * u * (3 - 2 * u); };
+  let S = 0, tau = 0, dir = 0, grab = null, demo = 0, rb = 0, rt = 0;
+  const stage = (u) => sm(u, 0.18, 0.5) + sm(u, 0.54, 1), press = (u) => sm(u, 0.02, 0.16) * (1 - sm(u, 0.5, 0.62));
+  const len = (i) => i ? P : 3 * P + Math.min(1, S) * K.slide, ang = (i) => { const j = (i + 1) % N; return Math.atan2(x[2 * j + 1] - x[2 * i + 1], x[2 * j] - x[2 * i]); };
+  function base() { let k = 0; while (k < K.stage.length - 2 && K.stage[k + 1] < S) k++; const f = Math.min(1, Math.max(0, (S - K.stage[k]) / (K.stage[k + 1] - K.stage[k]))), A = K.keys[k], B = K.keys[k + 1]; for (let i = 0; i < 2 * N; i++) b[i] = A[i] + f * (B[i] - A[i]); rb = K.box[k] + f * (K.box[k + 1] - K.box[k]); rt = K.tongue[k] + f * (K.tongue[k + 1] - K.tongue[k]); }
+  function solve() {
+    const IT = grab ? 60 : 30, open = S > 1;
+    for (let it = 0; it < IT; it++) {
+      if (grab && it < IT * 0.6) for (const [i, w] of grab.w) { x[2 * i] += 0.2 * grab.k * w * (grab.x[i][0] + grab.d[0] - x[2 * i]); x[2 * i + 1] += 0.2 * grab.k * w * (grab.x[i][1] + grab.d[1] - x[2 * i + 1]); }
+      for (let s = 0; s < N; s++) {                 // a hinge bends only between its two stops
+        const j = it & 1 ? N - 1 - s : s; if (open && j < 2) continue; const i = (j + N - 1) % N, l = (j + 1) % N;
+        const ax = x[2 * j] - x[2 * i], ay = x[2 * j + 1] - x[2 * i + 1], cx = x[2 * l] - x[2 * j], cy = x[2 * l + 1] - x[2 * j + 1], t = Math.atan2(ax * cy - ay * cx, ax * cx + ay * cy), e = t > HI ? t - HI : t < LO ? t - LO : 0; if (!e) continue;
+        const la = ax * ax + ay * ay, lc = cx * cx + cy * cy, g0x = -ay / la, g0y = ax / la, g2x = -cy / lc, g2y = cx / lc, g1x = -g0x - g2x, g1y = -g0y - g2y, q = 0.8 * e / (g0x * g0x + g0y * g0y + g1x * g1x + g1y * g1y + g2x * g2x + g2y * g2y);
+        x[2 * i] -= q * g0x; x[2 * i + 1] -= q * g0y; x[2 * j] -= q * g1x; x[2 * j + 1] -= q * g1y; x[2 * l] -= q * g2x; x[2 * l + 1] -= q * g2y;
+      }
+      for (let s = 0; s < N; s++) { const i = it & 1 ? N - 1 - s : s; if (open && i === 0) continue; const j = (i + 1) % N, dx = x[2 * j] - x[2 * i], dy = x[2 * j + 1] - x[2 * i + 1], l = Math.hypot(dx, dy) || 1e-6, w = 0.5 * (l - len(i)) / l; x[2 * i] += w * dx; x[2 * i + 1] += w * dy; x[2 * j] -= w * dx; x[2 * j + 1] -= w * dy; }
+    }
+    if (grab) { let over = 0; for (let i = open ? 1 : 0; i < N; i++) { const j = (i + 1) % N; over = Math.max(over, Math.abs(Math.hypot(x[2 * j] - x[2 * i], x[2 * j + 1] - x[2 * i + 1]) - len(i))); } grab.k = Math.min(1, Math.max(0.02, grab.k * (over > 0.05 ? 0.8 : 1.05))); }      // the hand slips before gold would bend
+  }
+  const A_ = M4(), B_ = M4(), C_ = M4(), D_ = M4(), q = new THREE.Quaternion(), pv = new THREE.Vector3();
+  const rigid = (i, da, rx, ry) => { q.setFromAxisAngle(Z, da); A_.compose(pv.set(x[2 * i], x[2 * i + 1], 0), q, one); return A_.multiply(B_.makeTranslation(-rx, -ry, 0)); };
+  const put = (k, M) => (G[k] || []).forEach((o, j) => { o.matrix.copy(M).multiply(rest[k][j]); o.matrixWorldNeedsUpdate = true; });
+  function pose() {
+    for (let i = 1; i < N; i++) { const r = R0(i); put(K.seq[i], rigid(i, wrap(ang(i) - phi0[i]), r[0], r[1])); }
+    const w = sm(S, 1, 1.12), d0 = wrap(ang(0) - phi0[0]), dB = wrap(ang(N - 1) - phi0[N - 1]) + rb, dT = wrap(ang(1) - phi0[1]) + rt, fB = d0 + w * wrap(dB - d0), fT = d0 + w * wrap(dT - d0);
+    let r = R0(0); const box = rigid(0, fB, r[0], r[1]).clone(); put(0, box); put(4, box);
+    const pr = press(tau) * K.press * rad;                                       // the two levers are pressed on their pins
+    for (const [k, sy] of [[2, 1], [3, -1]]) { const a = sy * pr; C_.makeTranslation(K.pin[0], 0, -sy * K.pin[1]).multiply(D_.makeRotationY(a)).multiply(B_.makeTranslation(-K.pin[0], 0, sy * K.pin[1])); (G[k] || []).forEach((o, j) => { o.matrix.copy(box).multiply(rest[k][j]).multiply(C_); o.matrixWorldNeedsUpdate = true; }); }
+    r = R0(1); put(1, rigid(1, fT, r[0], r[1]));
+  }
+  const own = new Map(); for (const k in G) for (const o of G[k]) o.traverse((m) => own.set(m, +k)); const meshes = [...own.keys()].filter((m) => m.isMesh), at = {}; K.seq.forEach((k, i) => { at[k] = i; });
+  return {
+    x, G, get S() { return S; }, bend: () => { const r = []; for (let j = S > 1 ? 2 : 0; j < N; j++) r.push(wrap(ang(j) - ang((j + N - 1) % N)) / rad * K.sense); return [Math.min(...r), Math.max(...r)]; },
+    hit(rc) {
+      const h = rc.intersectObjects(meshes, false)[0]; if (!h) return null; const k = own.get(h.object), i = at[k] ?? 0, p = ring.worldToLocal(h.point.clone()); let W;
+      if (i === 0) W = S > 1 ? (k === 1 ? [[1, 1]] : [[0, 1]]) : [[0, 0.5], [1, 0.5]]; else W = [[i, 0.6], [(i + 1) % N, 0.6]];
+      const X = {}; for (const [n] of W) X[n] = [x[2 * n], x[2 * n + 1]]; return { w: W, x: X, d: [0, 0], k: 1, point: h.point, from: p };
+    },
+    pull(h, to) { demo = 0; grab = h; const p = ring.worldToLocal(to.clone()); let dx = p.x - h.from.x, dy = p.y - h.from.y; const l = Math.hypot(dx, dy), m = l > 30 ? 30 / l : 1; h.d = [dx * m, dy * m]; },
+    drop() { grab = null; },
+    push() { if (!grab) demo = 1.6; },
+    clasp: { toggle() { dir = dir > 0 || (dir === 0 && tau > 0.5) ? -1 : 1; grab = null; demo = 0; return dir > 0; }, get open() { return dir ? dir > 0 : tau > 0.5; }, at: () => ring.localToWorld(new THREE.Vector3((x[0] + x[2]) / 2, (x[1] + x[3]) / 2, 0)), back: () => new THREE.Vector3(0.10, -0.62, 0.78), shut() { dir = -1; }, r: [24, 18] },
+    stand: null,
+    step(dt) {
+      if (dir) { tau = Math.min(1, Math.max(0, tau + dir * dt / 3.2)); if (tau === 0 || tau === 1) dir = 0; }
+      S = stage(tau); base();
+      if (demo > 0) { demo -= dt; const u = 1 - demo / 1.6, i = N >> 1, s = Math.sin(Math.min(1, u / 0.75) * Math.PI); grab = demo > 0.4 ? { w: [[i, 0.6], [i + 1, 0.6]], x: { [i]: [b[2 * i], b[2 * i + 1]], [i + 1]: [b[2 * i + 2], b[2 * i + 3]] }, d: [5 * Math.sin(u * 8), -11 * s], k: 1 } : null; }
+      const m = Math.max(1, Math.ceil(dt * 90)), h = dt / m, w2 = 90, cd = grab ? 9 : 4.6; let live = 0, far = 0;
+      for (let s = 0; s < m; s++) {
+        for (let i = 0; i < 2 * N; i++) { v[i] = (v[i] - w2 * h * (x[i] - b[i])) * Math.max(0, 1 - cd * h); pre[i] = x[i]; x[i] += v[i] * h; }
+        solve(); for (let i = 0; i < 2 * N; i++) v[i] = Math.max(-500, Math.min(500, (x[i] - pre[i]) / h));
+      }
+      for (let i = 0; i < 2 * N; i++) { live = Math.max(live, Math.abs(v[i])); far = Math.max(far, Math.abs(x[i] - b[i])); }
+      if (!grab && !dir && live < 6) for (let i = 0; i < 2 * N; i++) x[i] += (b[i] - x[i]) * Math.min(1, 3 * dt);
+      const on = dir || grab || demo > 0 || (live > 0.35 && far > 0.02) || far > 0.04; if (!on) { v.fill(0); x.set(b); }
+      pose(); return !!on;
+    },
+  };
+}
+// round stones are traced in their own frame: when the part that carries them moves, the frame moves along
+const gemRide = [];
+function rideGems() {
+  if (!gemRide.length) ring.traverse((o) => { const u = o.isMesh && o.material.uniforms; if (u && u.gC) gemRide.push({ o, inv: o.matrixWorld.clone().invert(), r: [u.gC, u.gU, u.gW, u.gA].map((t) => t.value.clone()), was: o.matrixWorld.clone() }); });
+  const D = new THREE.Matrix4(); ring.updateMatrixWorld();
+  for (const g of gemRide) { if (g.was.equals(g.o.matrixWorld)) continue; g.was.copy(g.o.matrixWorld); D.multiplyMatrices(g.o.matrixWorld, g.inv); const u = g.o.material.uniforms; [u.gC, u.gU, u.gW, u.gA].forEach((t, i) => { t.value.copy(g.r[i]); if (i) t.value.transformDirection(D); else t.value.applyMatrix4(D); }); }
+}
+if (!CAPTURE) LIVE = chainLive() || braceletLive() || doorLive() || swingLive();
 if (LIVE) {
   const btn = document.getElementById('move'), tip = document.getElementById('moveTip'), el = renderer.domElement, rc = new THREE.Raycaster(), m2 = new THREE.Vector2(), pl = new THREE.Plane(), nv = new THREE.Vector3(), to = new THREE.Vector3();
   let on = false, h = null, pid = null, running = false, tipT = 0, last = 0, az = null, aw = 0;
   btn.hidden = false; btn.classList.add('call');
+  ring.updateMatrixWorld(true); rideGems();                                    // remember every stone at rest
   const ray = (e) => { const r = el.getBoundingClientRect(); rc.setFromCamera(m2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera); };
   // a fingertip is wider than a thin chain: look around the touched point too
   const find = (e) => { for (const [dx, dy] of e.pointerType === 'mouse' ? [[0, 0]] : [[0, 0], [0, -9], [0, 9], [-9, 0], [9, 0], [0, -17], [0, 17], [-15, 0], [15, 0]]) { ray({ clientX: e.clientX + dx, clientY: e.clientY + dy }); const g = LIVE.hit(rc); if (g) return g; } return null; };
   const run = () => { if (running) return; running = true; last = performance.now(); requestAnimationFrame(tick); };
-  const tick = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; const live = dt > 0 ? LIVE.step(dt) : true; window.__markDirty(2); if (live) requestAnimationFrame(tick); else running = false; };
+  const tick = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; const live = dt > 0 ? LIVE.step(dt) : true; rideGems(); window.__markDirty(2); if (live) requestAnimationFrame(tick); else running = false; };
   const say = (i) => { tip.textContent = T[LANG][i] ?? T.en[i]; tip.hidden = false; clearTimeout(tipT); requestAnimationFrame(() => tip.classList.remove('fade')); tipT = setTimeout(() => tip.classList.add('fade'), 3600); };
   const setMove = (v) => { on = v; btn.classList.toggle('on', on); btn.classList.remove('call'); btn.setAttribute('aria-pressed', on); clearTimeout(tipT); tip.classList.add('fade');
     if (on) { hideHint(); if (realOn) document.getElementById('toast').classList.add('fade'); say(25); LIVE.push(); run(); } else if (h) { h = null; LIVE.drop(); } };
@@ -1323,7 +1431,7 @@ if (LIVE) {
     const fly = (tg, d1, dist) => { const id = ++viewAnim, g0 = controls.target.clone(), v0 = camera.position.clone().sub(g0), l0 = v0.length(), u0 = v0.normalize(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion().setFromUnitVectors(u0, d1), s0 = performance.now();
       const go = (now) => { if (id !== viewAnim) return; const k = Math.min(1, (now - s0) / 1300), e = k * k * (3 - 2 * k), dir = u0.clone().applyQuaternion(qa.identity().slerp(qb, e)); controls.target.copy(g0).lerp(tg, e); camera.position.copy(controls.target).addScaledVector(dir, l0 * Math.pow(dist / l0, e)); camera.lookAt(controls.target); window.__markDirty(2); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
     const show = (v) => { mode = v; cb.classList.toggle('on', v); cb.setAttribute('aria-pressed', v); };
-    const closeUp = () => { const vf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), d = K.back(); d.y += 0.12; fly(K.at(), d.normalize(), Math.max(35 / (vf * camera.aspect), 26 / vf)); };
+    const closeUp = () => { const vf = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), d = K.back(); d.y += 0.12; fly(K.at(), d.normalize(), Math.max((K.r ? K.r[0] : 35) / (vf * camera.aspect), (K.r ? K.r[1] : 26) / vf)); };
     const home = () => { fit(); fly(new THREE.Vector3(), VIEW.front.clone(), radius); viewKey = 'front'; document.querySelector('[data-view=front]').classList.add('on'); };
     window.__claspHome = () => { clearTimeout(back); if (!mode && controls.target.lengthSq() < 1e-6) return; viewAnim++; if (K.open) K.shut(); show(false); fade(1); const d = camera.position.clone().sub(controls.target).normalize(); controls.target.set(0, 0, 0); fit(); camera.position.copy(d).multiplyScalar(radius); run(); };
     cb.onclick = () => { if (window.__worn) window.__worn(false); clearTimeout(back); setRot(false); hideHint(); if (realOn) setReal(false); document.querySelectorAll('[data-view]').forEach((b) => b.classList.remove('on'));

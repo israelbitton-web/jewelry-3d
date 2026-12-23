@@ -333,7 +333,7 @@
    ]
   }
  ],
- "v": "1798021068",
+ "v": "1798048222",
  "titles": {
   "en": "Marquise Ring - Round, Low Set, V-Prongs",
   "fr": "Bague marquise - ronde, sertie bas, griffes en V"
@@ -341,5 +341,14 @@
  "subtitles": {
   "en": "Marquise 9.25 ct · V-prongs · EU 48 · 18K gold",
   "fr": "Marquise 9,25 ct · griffes en V · taille 48 · or 18 carats"
+ },
+ "worn": {
+  "on": "finger",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
  }
 }

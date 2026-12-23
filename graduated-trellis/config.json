@@ -362,5 +362,14 @@
   "en": "21 graduated diamonds · woven trellis · Platinum 950 · EU 53",
   "fr": "21 diamants dégradés · treillis tressé · platine 950 · taille 53"
  },
- "v": "1798021068"
+ "v": "1798048222",
+ "worn": {
+  "on": "finger",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }
