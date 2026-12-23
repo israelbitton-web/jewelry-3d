@@ -223,5 +223,13 @@
  ],
  "floor": false,
  "front": "z",
- "v": "1798045699"
+ "worn": {
+  "on": "ear",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg"
+  }
+ },
+ "v": "1798046082"
 }

@@ -206,5 +206,12 @@
   "en": "18K yellow gold · 32 diamonds per earring",
   "fr": "Or jaune 18 carats · 32 diamants par boucle"
  },
- "v": "1798021068"
+ "view": "front",
+ "front": "z",
+ "view_dir": [
+  0.95,
+  0.22,
+  0.55
+ ],
+ "v": "1798046082"
 }
