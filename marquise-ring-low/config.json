@@ -294,7 +294,7 @@
    ]
   }
  ],
- "v": "1798021068",
+ "v": "1798047830",
  "titles": {
   "en": "Marquise Ring - Round, Low Set",
   "fr": "Bague marquise - ronde, sertie bas"
@@ -303,5 +303,14 @@
   "he": "מרקיזה 9.25 קראט · מידה 48 · זהב 18K",
   "en": "Marquise 9.25 ct · EU 48 · 18K gold",
   "fr": "Marquise 9,25 ct · taille 48 · or 18 carats"
+ },
+ "worn": {
+  "on": "finger",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
  }
 }

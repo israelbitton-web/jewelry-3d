@@ -213,5 +213,14 @@
   0.22,
   0.55
  ],
- "v": "1798046082"
+ "v": "1798047830",
+ "worn": {
+  "on": "ear",
+  "img": {
+   "yg": "worn_yg.jpg",
+   "pt": "worn_pt.jpg",
+   "rg": "worn_rg.jpg",
+   "wg": "worn_pt.jpg"
+  }
+ }
 }
