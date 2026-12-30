@@ -11,7 +11,7 @@
 <meta property="og:title" content="תפילת רחל">
 <meta property="og:description" content="שמונה האותיות שבחזית הסידור">
 <meta property="og:url" content="https://israelbitton-web.github.io/jewelry-3d/siddur-name/">
-<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/siddur-name/preview.jpg?v=1798640978">
+<meta property="og:image" content="https://israelbitton-web.github.io/jewelry-3d/siddur-name/preview.jpg?v=1798641832">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -269,6 +269,7 @@
   <div id="worn" aria-hidden="true"><img alt=""></div>
   <div class="views" id="views">
     <button id="wornBtn" hidden aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span class="cap">בלבישה</span></button>
+    <button data-view="pins"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.500h22"/><path d="M12 7.500V25l1.500 2 1.500-2V13h2v12l1.500 2 1.500-2V7.500"/></svg><span class="cap">פינים</span></button>
     <button data-view="top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h7M22 13h7M3 19h7M22 19h7"/><circle cx="16" cy="16" r="6"/><path d="M16 12.2l3.3 1.9v3.8L16 19.8l-3.3-1.9v-3.8z"/></svg><span class="cap">למעלה</span></button>
     <button data-view="front"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="20" r="8"/><path d="M11.5 7.6h9l-4.5 4.9z"/><path d="M13.2 5.2h5.6l1.7 2.4h-9z"/></svg><span class="cap">חזית</span></button>
     <button data-view="side"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13.3" y="12.6" width="5.4" height="15.6" rx="2.4"/><path d="M11.5 7.6h9l-4.5 4.9z"/><path d="M13.2 5.2h5.6l1.7 2.4h-9z"/></svg><span class="cap">צד</span></button>
@@ -326,7 +327,7 @@ const CAPTURE = Q.has('capture');
 const CSIZE = +(Q.get('size') || 1080);
 if (CAPTURE) document.body.classList.add('capture');
 const CFG = await fetch('config.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : {}).catch(() => ({}));
-const BUILD = '1798640978';
+const BUILD = '1798641832';
 if (CFG.v && BUILD !== '__BUILD__' && CFG.v !== BUILD && Q.get('r') !== CFG.v) { const u = new URL(location.href); u.searchParams.set('r', CFG.v); location.replace(u); }
 // language: every text on the page in one table; the switch (he / fr / en) rewrites all of it, details included.
 // start = ?lang=, then the visitor's last choice, then config "lang" ("auto" = the phone's language; default Hebrew)
@@ -363,7 +364,7 @@ function applyLang(L) {
   set('[data-metal="pt"] .lbl', 2); set('[data-metal="yg"] .lbl', 3); set('[data-metal="rg"] .lbl', 4);
   set('#move .vh', 24); set('#moveTip', 25); document.querySelector('#wornBtn .cap').textContent = { he: 'על הספר', fr: 'Sur le livre', en: 'On the book' }[L]; set('#clasp .vh', 27);
   set('#bloom .vh', 5); set('#rot .vh', 6);
-  set('[data-view="top"] .cap', 21); set('[data-view="front"] .cap', 22); set('[data-view="side"] .cap', 23);
+  document.querySelector('[data-view=pins] .cap').textContent = { he: 'פינים', fr: 'Tiges', en: 'Pins' }[L]; set('[data-view="top"] .cap', 21); set('[data-view="front"] .cap', 22); set('[data-view="side"] .cap', 23);
   ['diamond', 'sapphire', 'emerald', 'ruby', 'yellow', 'pink'].forEach((k, i) => set('[data-stone="' + k + '"] .lbl', 7 + i));
   if (window.__metalLabels) window.__metalLabels();
   set('#more .lbl', document.getElementById('more').getAttribute('aria-expanded') === 'true' ? 14 : 13);
@@ -1011,12 +1012,15 @@ document.getElementById('rot').onclick = () => { setRot(!controls.autoRotate); s
 const B = box.getSize(new THREE.Vector3()), fingerX = CFG.front ? CFG.front === 'x' : B.x <= B.z;   // config "front": x | z = the side that faces the viewer (one earring)
 const VIEW = { top: new THREE.Vector3(0, 1, 0), front: fingerX ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1),
                side: fingerX ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0) };
-let viewAnim = 0, viewKey = null;
+VIEW.pins = new THREE.Vector3(0.80, 0.34, -0.62).normalize();
+let viewAnim = 0, viewKey = null, near = false, faceUp = false, faceSign = 1, realOn = false, realD = 0;
 function viewTo(key) {
   if (window.__worn) window.__worn(false); if (window.__claspHome) window.__claspHome();
   const tgt = controls.target, d = camera.position.distanceTo(tgt), from = camera.position.clone().sub(tgt).normalize();
   let to = VIEW[key].clone();
-  if (key !== 'top' && (viewKey === key ? to.dot(from) > 0 : to.dot(from) < 0)) to.negate();   // nearer side first, again = other side
+  const direct = near || faceUp; faceUp = false; if (key === 'pins' && realOn) setReal(false); if (key === 'pins' || near) { near = key === 'pins'; if (!realOn) moveTo(radius * (near ? CFG.near : 1)); }
+  if (key !== 'top' && key !== 'pins' && !(direct && key === 'front') && (viewKey === key ? to.dot(from) > 0 : to.dot(from) < 0)) to.negate();   // nearer side first, again = other side; from the pins and for the real size, always the face
+  if (key === 'front') { faceSign = Math.sign(to.z); if (realOn) { realD = realDistance(); moveTo(realD); } }
   if (key === 'top') { const sd = VIEW.side.clone(); if (sd.dot(from) < 0) sd.negate();   // a hair off the pole toward the side:
     to.copy(sd).multiplyScalar(0.002).add(VIEW.top).normalize(); }                         // the finger lies level on screen
   const q = new THREE.Quaternion().setFromUnitVectors(from, to), q0 = new THREE.Quaternion(), qt = new THREE.Quaternion();
@@ -1050,10 +1054,9 @@ function realFrame() {
   R.toggleAttribute('hidden', !realOn); let p = ''; for (let i = 0; i <= n * 10; i++) p += `M${i * k} 0v${i % 10 ? i % 5 ? 5 : 8 : 12}`;
   R.setAttribute('width', L); R.setAttribute('height', 28); R.innerHTML = `<path d="${p}M0 0H${L}" stroke="currentColor" fill="none"/>` + Array.from({ length: n + 1 }, (_, i) => `<text x="${i * 10 * k}" y="26" font-size="12" text-anchor="middle" fill="currentColor">${i}${i === n ? { he: ' ס״מ', fr: ' cm', en: ' cm' }[LANG] : ''}</text>`).join('');
 }
-let realOn = false, realD = 0;
 function realDistance() {
   const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
-  return (view.clientHeight / pxPerMM()) / UNIT_MM / (2 * Math.tan(vf)) + (CFG.face || 0);
+  return (view.clientHeight / pxPerMM()) / UNIT_MM / (2 * Math.tan(vf)) + (CFG.face || 0) * faceSign;
 }
 function moveTo(d) {
   const from = camera.position.length(), t0 = performance.now();
@@ -1063,7 +1066,7 @@ function moveTo(d) {
 }
 function setReal(on) {
   if (on && !touchDev && !measured()) return document.getElementById('calibBtn').onclick();
-  if (on && viewKey !== 'front') { viewTo('front'); }
+  if (on) { if (viewKey !== 'front' || faceSign < 0) { faceUp = true; viewKey = null; viewTo('front'); } }
   realOn = on; document.getElementById('real').classList.toggle('on', on);
   const toast = document.getElementById('toast');
   const cal = !!measured(); document.getElementById('calibBtn').hidden = cal;          // once calibrated, never asked again (long-press 1:1 to redo)
