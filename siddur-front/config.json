@@ -1,0 +1,174 @@
+{
+ "title": "קשת וענף זית",
+ "subtitle": "האלמנט הקדמי של הסידור",
+ "titles": {
+  "fr": "Arc et branche d’olivier",
+  "en": "Arc and Olive Branch"
+ },
+ "subtitles": {
+  "fr": "La pièce avant du siddour",
+  "en": "The front piece of the siddur"
+ },
+ "metal": "pt",
+ "model": "model.glb",
+ "view": "front",
+ "details": [
+  {
+   "title": "מידות",
+   "rows": [
+    [
+     "גובה × רוחב × עובי",
+     "129.9 × 84.5 × 2.8 מ״מ"
+    ]
+   ]
+  },
+  {
+   "title": "משקל המתכת (מחושב)",
+   "rows": [
+    [
+     "כסף 925 ברודיום",
+     "21.3 גרם"
+    ],
+    [
+     "זהב צהוב 18K",
+     "31.9 גרם"
+    ],
+    [
+     "זהב אדום 18K",
+     "31.3 גרם"
+    ],
+    [
+     "זהב לבן 18K",
+     "32.7 גרם"
+    ],
+    [
+     "זהב 14K",
+     "27.0 גרם"
+    ],
+    [
+     "פלטינה 950",
+     "42.5 גרם"
+    ]
+   ]
+  },
+  {
+   "title": "הערות",
+   "rows": [
+    [
+     "",
+     "המשקל כולל את הפינים הנסתרים שמחזיקים את האלמנט בכריכה"
+    ]
+   ]
+  }
+ ],
+ "details_fr": [
+  {
+   "title": "Dimensions",
+   "rows": [
+    [
+     "Hauteur × largeur × épaisseur",
+     "129,9 × 84,5 × 2,8 mm"
+    ]
+   ]
+  },
+  {
+   "title": "Poids du métal (calculé)",
+   "rows": [
+    [
+     "Argent 925 rhodié",
+     "21,3 g"
+    ],
+    [
+     "Or jaune 18 carats",
+     "31,9 g"
+    ],
+    [
+     "Or rose 18 carats",
+     "31,3 g"
+    ],
+    [
+     "Or blanc 18 carats",
+     "32,7 g"
+    ],
+    [
+     "Or 14 carats",
+     "27,0 g"
+    ],
+    [
+     "Platine 950",
+     "42,5 g"
+    ]
+   ]
+  },
+  {
+   "title": "Remarques",
+   "rows": [
+    [
+     "",
+     "Le poids comprend les tiges cachées qui fixent la pièce à la couverture"
+    ]
+   ]
+  }
+ ],
+ "details_en": [
+  {
+   "title": "Dimensions",
+   "rows": [
+    [
+     "Height × width × thickness",
+     "129.9 × 84.5 × 2.8 mm"
+    ]
+   ]
+  },
+  {
+   "title": "Metal weight (calculated)",
+   "rows": [
+    [
+     "Silver 925, rhodium",
+     "21.3 g"
+    ],
+    [
+     "18K yellow gold",
+     "31.9 g"
+    ],
+    [
+     "18K rose gold",
+     "31.3 g"
+    ],
+    [
+     "18K white gold",
+     "32.7 g"
+    ],
+    [
+     "14K gold",
+     "27.0 g"
+    ],
+    [
+     "Platinum 950",
+     "42.5 g"
+    ]
+   ]
+  },
+  {
+   "title": "Notes",
+   "rows": [
+    [
+     "",
+     "The weight includes the hidden pins that hold the piece in the cover"
+    ]
+   ]
+  }
+ ],
+ "floor": false,
+ "front": "z",
+ "face": 0.0,
+ "worn": {
+  "on": "book",
+  "img": {
+   "pt": "worn_pt.jpg",
+   "yg": "worn_yg.jpg",
+   "rg": "worn_rg.jpg"
+  }
+ },
+ "v": "1798640978"
+}
